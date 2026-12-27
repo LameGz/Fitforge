@@ -1,0 +1,246 @@
+{
+  "version": "1.2.0",
+  "domain": "volume-fabric",
+  "rules": [
+    {
+      "id": "V01",
+      "title": "看裤口能否接住上衣",
+      "status": "supported",
+      "core_principle": "上衣体积大时，裤腿要有足够宽度延续到鞋。",
+      "applies_when": [
+        "宽肩、大袖或松毛衣下接紧裤、收脚裤"
+      ],
+      "decision_actions": [
+        "从中量感直筒起试，再试有垂线的宽西裤",
+        "比较膝到鞋的轮廓，别只看大腿围",
+        "短宽罗纹款要松弛可在腰下放出A字。厚毛里牛仔先把修身裤换宽一档。"
+      ],
+      "failure_modes": [
+        "上圆下尖如萝卜，或腿根宽但脚口急收"
+      ],
+      "exceptions": [
+        "保留修身裤时缩短并减薄上层，刻意反差按用户偏好",
+        "合身皮衣的反向问题见V07。短宽收口可放裤摆，整片外撑又叠外弧则查V04。"
+      ],
+      "supporting_cases": [
+        "V001-01",
+        "V001-03",
+        "V001-09",
+        "V001-15",
+        "V002-03",
+        "V002-13",
+        "V003-04",
+        "V004-02"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_003",
+        "video_004"
+      ],
+      "consensus_level": "multi_source_consensus",
+      "personal_adaptation": "大腿围 63cm 时先试大腿平铺 34.5cm 以上的直筒，坐下和跨步复核。立体裁剪锥裤须实穿确认。"
+    },
+    {
+      "id": "V02",
+      "title": "软上衣找能立住的裤线",
+      "status": "supported",
+      "core_principle": "支撑来自面料挺度或清晰的垂线。",
+      "applies_when": [
+        "软卫衣、毛衣、蓬松棉服遇到塌软裤"
+      ],
+      "decision_actions": [
+        "换挺牛仔、直线工装或带褶线的垂感西裤",
+        "看侧缝能否从胯向下顺落，到鞋面不堆团",
+        "针织配通勤西裤可借褶线向下延伸，先整理腰口再看裤线。"
+      ],
+      "failure_modes": [
+        "上下都塌像睡衣，蓬松棉服加束脚裤像拳击服"
+      ],
+      "exceptions": [
+        "直筒卫裤能保持轮廓时可用，休闲目标可放松"
+      ],
+      "supporting_cases": [
+        "V001-05",
+        "V001-09",
+        "V001-17",
+        "V001-18",
+        "V001-19",
+        "V002-15"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "V03",
+      "title": "顺滑面用质地分层",
+      "status": "supported",
+      "core_principle": "相同光泽、垂感和近似明度叠加会抹平边界。",
+      "applies_when": [
+        "上下都顺滑或同质近色，层次不足"
+      ],
+      "decision_actions": [
+        "一件保留顺滑，一件换干爽工装或水洗牛仔",
+        "还粘连时再调一档明度或露衬衫"
+      ],
+      "failure_modes": [
+        "只换相近颜色，反光和垂感仍连成平板"
+      ],
+      "exceptions": [
+        "成套面料要保留时用不同质感的内层分隔",
+        "想统一复古质感可同用牛仔，先用深浅或格衫隔开两面。参见V06和L06的风格分支。"
+      ],
+      "supporting_cases": [
+        "V001-13",
+        "V001-14",
+        "V001-21"
+      ],
+      "source_videos": [
+        "video_001"
+      ],
+      "consensus_level": "single_source_supported",
+      "personal_adaptation": "让条纹从绞花开衫的 V 区露出，避免在腰部重复露边。"
+    },
+    {
+      "id": "V04",
+      "title": "横向外扩时减少第二段弧线",
+      "status": "supported",
+      "core_principle": "量感足够与轮廓外鼓是两个变量。",
+      "applies_when": [
+        "外撑肩、毛里、绗缝横向突出"
+      ],
+      "decision_actions": [
+        "选中宽直落裤，避开外弯再收的弯刀形",
+        "能开襟就加一条竖向可见边"
+      ],
+      "failure_modes": [
+        "为平衡而一味加宽、侧袋鼓起，上下两段外扩"
+      ],
+      "exceptions": [
+        "刻意茧形可保留弧线，缩小上层外扩量",
+        "短宽上衣若已明显收腰，裤线可从腰向下渐放。窄皮衣遇大外弧另查V07。"
+      ],
+      "supporting_cases": [
+        "V001-07",
+        "V001-08",
+        "V001-13",
+        "V001-17",
+        "V001-30"
+      ],
+      "source_videos": [
+        "video_001"
+      ],
+      "consensus_level": "single_source_supported"
+    },
+    {
+      "id": "V05",
+      "title": "裤长和鞋量一起收尾",
+      "status": "supported",
+      "core_principle": "脚下决定裤线在哪停，鞋的体积和颜色可分开调。",
+      "applies_when": [
+        "裤脚短断、堆叠，或鞋成了最重的一块"
+      ],
+      "decision_actions": [
+        "穿目标鞋调裤长到轻触鞋面，避免拖地",
+        "中小量感衣裤先试较轻鞋型，宽裤保留可见鞋头",
+        "顺裤色延续腿线，或用皮鞋、同色鞋接外套和内搭",
+        "裤口较窄且追求锐利时，圆大鞋头可换窄长鞋头，先确认鞋楦舒适。"
+      ],
+      "failure_modes": [
+        "厚鞋吞掉轻裤，换长裤却堆在鞋面"
+      ],
+      "exceptions": [
+        "刻意露踝或鞋是主角时允许截断，保留其他呼应"
+      ],
+      "supporting_cases": [
+        "V001-04",
+        "V001-06",
+        "V001-07",
+        "V001-13",
+        "V001-15",
+        "V001-16",
+        "V001-24",
+        "V002-04",
+        "V004-03"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_004"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "V06",
+      "title": "用线条与材质接风格",
+      "status": "supported",
+      "core_principle": "廓形方向和质地共同决定上下是否像同一套。",
+      "applies_when": [
+        "利落皮夹克配居家条纹或松垮堆褶裤",
+        "同色裤鞋仍显突兀，或想改变整套正式度"
+      ],
+      "decision_actions": [
+        "休闲复古路线可换挺而顺直的工装裤或牛仔",
+        "需要复古感再露格衬衫，鞋面呼应外套",
+        "先分正肩微优雅、做旧工装与刷蜡机车，再按S02–S04挑裤鞋。"
+      ],
+      "failure_modes": [
+        "只换裤色，松垮感仍在"
+      ],
+      "exceptions": [
+        "刻意混搭保留一处共同质地或颜色即可",
+        "上面工装建议针对休闲复古路线，微优雅可用西裤。"
+      ],
+      "supporting_cases": [
+        "V001-04",
+        "V001-14",
+        "V001-16",
+        "V001-24",
+        "V002-04",
+        "V002-05",
+        "V002-06",
+        "V002-10",
+        "V003-02",
+        "V004-01",
+        "V004-02",
+        "V004-03"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_003",
+        "video_004"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "V07",
+      "title": "合身短皮衣先减裤侧外弧",
+      "status": "supported",
+      "core_principle": "上身窄直、下方突然鼓起会把重心推低。",
+      "applies_when": [
+        "Slim-Fit皮衣配宽弯刀裤出现上窄下鼓的不倒翁轮廓"
+      ],
+      "decision_actions": [
+        "先换中等宽度的直落复古牛仔，对照膝侧线",
+        "再收短宽内搭，保留腰位，鞋面接皮衣"
+      ],
+      "failure_modes": [
+        "把所有皮衣都配大弯刀裤，或一味换成紧腿裤"
+      ],
+      "exceptions": [
+        "毛里厚、落肩宽的外套从V01起步。用户锁定弯刀裤时可试增加上装肩袖余量，属推演。"
+      ],
+      "supporting_cases": [
+        "V002-04"
+      ],
+      "source_videos": [
+        "video_002"
+      ],
+      "consensus_level": "single_source_supported"
+    }
+  ]
+}

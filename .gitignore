@@ -1,0 +1,42 @@
+# ──────────────────────────────────────────────────────────────
+# Fitforge · Privacy, Copyright & Build Artifact Firewall
+# ──────────────────────────────────────────────────────────────
+
+# 1. Strictly private user profile, biometrics & personal photos
+personal/
+
+# 2. Private wardrobe, real garment photos, local API keys & runtime logs
+#    (Only public-safe original Pillow garment illustrations in data/wishlist_assets/ are kept)
+data/*
+!data/wishlist_assets/
+**/settings.local.json
+*.local.json
+.env
+.env.*
+
+# 3. Private Muse real-photo bundle (NEVER push to public Git!)
+exports/muse-pack/private/
+exports/muse-pack/fitforge-muse-private.zip
+
+# 4. Raw reference videos & third-party frame captures (copyright boundary)
+knowledge/sources/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# 5. Cloned third-party research repositories (see THIRD_PARTY_NOTICES.md)
+repos/
+
+# 6. Python / Node / Bun caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+**/.ruff_cache/
+.pytest_cache/
+frontend/node_modules/
+*.log
+.DS_Store
+Thumbs.db

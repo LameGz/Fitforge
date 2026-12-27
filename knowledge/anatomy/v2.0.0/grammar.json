@@ -1,0 +1,160 @@
+{
+  "version": "2.0.0",
+  "layer_reveal": {
+    "points": {
+      "collar": {
+        "range_cm": [
+          0.5,
+          1.5
+        ],
+        "scope": "内搭领边，翻领覆盖量另记"
+      },
+      "v_placket": {
+        "landmark": "胸骨中段"
+      },
+      "cuff": {
+        "range_cm": [
+          1,
+          3
+        ]
+      },
+      "hem": {
+        "tucked_cm": 0,
+        "range_cm": [
+          2,
+          6
+        ]
+      },
+      "placket": {
+        "range_cm": [
+          10,
+          15
+        ],
+        "measure": "胸前净宽"
+      },
+      "back_collar": {
+        "condition": "后领平贴、不翻卷，背面不可见标 unknown"
+      }
+    },
+    "paired_reveal_min": 2,
+    "max_horizontal_lines": 3
+  },
+  "color_logic": {
+    "target_ratio": {
+      "base": 0.6,
+      "bridge": 0.3,
+      "accent": 0.1
+    },
+    "min_delta_l": 15,
+    "space": "CIELAB D65",
+    "minor_temperature_min_points": 2,
+    "neutral_buffer_allowed": true,
+    "face_contrast": {
+      "high": "深框邻浅领",
+      "low": "灰阶浅领缓冲"
+    },
+    "exception": "同色可用纹理、光泽或明确滚边分层"
+  },
+  "silhouette_geometry": {
+    "anchors": {
+      "A1": "肩峰支点",
+      "A2": "腰部转折点",
+      "A3": "裤腿垂落直线",
+      "A4": "鞋头承托体积"
+    },
+    "archetypes": [
+      "broad_athletic",
+      "slim_clean",
+      "retro_stocky"
+    ],
+    "natural_shoulder_tolerance_cm": 1,
+    "structured_drop_cm": [
+      2,
+      4
+    ]
+  },
+  "texture_contrast": {
+    "axes": [
+      "光泽",
+      "纹理",
+      "硬度",
+      "体感"
+    ],
+    "monochrome_min_levels": 3
+  },
+  "visual_critic": {
+    "steps": [
+      "眯眼测试",
+      "A1–A4 几何",
+      "水平线与腰位",
+      "60/30/10 色彩",
+      "露出与材质",
+      "场合鞋履降档"
+    ],
+    "dimensions": [
+      "silhouette",
+      "color",
+      "layering",
+      "texture",
+      "context"
+    ],
+    "fatal_codes": {
+      "C1": "领口打架或相邻层糊成一片",
+      "C2": "腰位失踪或水平截断过多",
+      "C3": "色温撕裂或多个焦点争抢",
+      "C4": "头重脚轻或裤鞋承托不足",
+      "C5": "鞋履与场合气象冲突"
+    },
+    "banned_words": [
+      "整体不错",
+      "很有质感",
+      "高级感",
+      "很高级",
+      "很有层次感",
+      "提升层次感",
+      "氛围感拉满",
+      "整体协调",
+      "非常适合你",
+      "简约而不简单",
+      "随便穿都好看",
+      "显瘦显高",
+      "时尚感十足",
+      "建议优化",
+      "画龙点睛",
+      "搭配合理",
+      "松弛感十足",
+      "看起来不错",
+      "很有品味",
+      "很有气质",
+      "还可以",
+      "提升气质",
+      "简约大方",
+      "百搭",
+      "显胖",
+      "腿短",
+      "壮熊",
+      "显瘦",
+      "显矮",
+      "身材差"
+    ],
+    "severity": {
+      "1": "局部偏离",
+      "2": "破坏主线",
+      "3": "妨碍活动或违反明确限制"
+    },
+    "weights": {
+      "silhouette": 25,
+      "color": 25,
+      "layering": 20,
+      "texture": 15,
+      "context": 15
+    },
+    "grade_min": {
+      "S": 90,
+      "A": 80,
+      "B": 70,
+      "C": 60,
+      "D": 0
+    }
+  }
+}

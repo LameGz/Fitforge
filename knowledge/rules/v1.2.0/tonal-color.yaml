@@ -1,0 +1,313 @@
+{
+  "version": "1.2.0",
+  "domain": "tonal-color",
+  "rules": [
+    {
+      "id": "T01",
+      "title": "同色底拉开一档",
+      "status": "supported",
+      "core_principle": "同一色相允许有不同深浅，先让大面积分得开。",
+      "applies_when": [
+        "全高明度发平或近色上下失去腰位",
+        "同色内外领融在一起，或全浅大件锁定"
+      ],
+      "decision_actions": [
+        "裤子换深一档，保留同系或近邻色",
+        "大件锁定时用低明度斜包或鞋压住漂浮感",
+        "同色领把外层压深一档。全浅可把深围巾系在外面，深色带、鞋或包再接一处。"
+      ],
+      "failure_modes": [
+        "每件都浅又都平滑，腰位读不出"
+      ],
+      "exceptions": [
+        "浅色需保留轻盈感时先用质地或局部深线，避免硬切黑裤",
+        "上下牛仔已有跳差时停止加深，改用L06隔开。"
+      ],
+      "supporting_cases": [
+        "V001-02",
+        "V001-12",
+        "V001-20",
+        "V001-21",
+        "V003-01",
+        "V003-02"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_003"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "T02",
+      "title": "全暗把亮处往上放",
+      "status": "supported",
+      "core_principle": "靠近脸的小亮区可以提高视觉重心，过渡灰能缓和跳差。",
+      "applies_when": [
+        "全低明度或黑色内外粘连"
+      ],
+      "decision_actions": [
+        "先让内领或内搭亮一档，再按需用黑至炭灰至浅灰过渡",
+        "不能换衣时试浅帽、浅带或单一鲜色小配件",
+        "全黑短宽外套想松弛可用一条蓝围巾，保留黑包。"
+      ],
+      "failure_modes": [
+        "只提亮鞋，视线仍在脚边",
+        "把灰黑深浅误称彩度高低"
+      ],
+      "exceptions": [
+        "刻意全黑用光泽或纹理差，不必加白",
+        "刷蜡机车已靠光泽、带扣与鞋尖形成焦点时按S04停手。",
+        "个人推演（非视频原例） · 肤发对比高且深色面料有明显肌理差时，靠绞花、哑光和光面分层，保留全暗轮廓。黑白分界或树莓红与黑边也能呼应五官。"
+      ],
+      "supporting_cases": [
+        "V001-10",
+        "V001-16",
+        "V001-20",
+        "V001-22",
+        "V001-23",
+        "V001-25",
+        "V001-28",
+        "V001-30",
+        "V002-05",
+        "V003-04"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_003"
+      ],
+      "consensus_level": "multi_source_consensus",
+      "personal_adaptation": "肤发对比高且深色面料有明显肌理差时，靠绞花、哑光和光面分层，保留全暗轮廓。黑白分界或树莓红与黑边也能呼应五官。"
+    },
+    {
+      "id": "T03",
+      "title": "浅色膨胀时保留深中心",
+      "status": "supported",
+      "core_principle": "在浅框内露出较窄深面，可减小连续浅色面积。",
+      "applies_when": [
+        "浅外套显得向两侧扩张且能看见内层"
+      ],
+      "decision_actions": [
+        "用深内搭接深裤鞋，门襟留窄线",
+        "若内底糊成一片，加中明度条纹衬衫",
+        "只开领也可露一点黑并保留浅裤",
+        "斜襟只露深色领口也能接深裤。若无法露内搭，可在外面垂深围巾。"
+      ],
+      "failure_modes": [
+        "黑内搭被完全遮住，仍期待中心变窄"
+      ],
+      "exceptions": [
+        "浅淡彩色以清爽为目标时优先T05，厚灰同色粘连也可反向提亮内领"
+      ],
+      "supporting_cases": [
+        "V001-10",
+        "V001-17",
+        "V001-30",
+        "V002-12"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "T04",
+      "title": "强彩让下装退后",
+      "status": "supported",
+      "core_principle": "大面积鲜艳上衣已有视觉冲击，深素底让主角清楚。",
+      "applies_when": [
+        "鲜亮彩色外套与浅亮或繁复下装同时抢眼"
+      ],
+      "decision_actions": [
+        "换深棕、炭灰等深色素裤",
+        "配饰取裤色，减少第二个鲜色"
+      ],
+      "failure_modes": [
+        "下装又亮又有大印花，两个焦点争抢"
+      ],
+      "exceptions": [
+        "只在小面积点彩时看T08，浅淡彩色另看T05",
+        "个人推演（非视频原例） · 晴天、高肤发对比、树莓酒红硬壳、纯色无工装侧袋的直筒白牛仔、黑色内层和黑鞋同时成立时，可试高对比城市搭法。雨天或亮裤有侧袋则回到深素底。"
+      ],
+      "supporting_cases": [
+        "V001-27"
+      ],
+      "source_videos": [
+        "video_001"
+      ],
+      "consensus_level": "single_source_supported",
+      "personal_adaptation": "晴天、高肤发对比、树莓酒红硬壳、纯色无工装侧袋的直筒白牛仔、黑色内层和黑鞋同时成立时，可试高对比城市搭法。雨天或亮裤有侧袋则回到深素底。"
+    },
+    {
+      "id": "T05",
+      "title": "浅淡彩缩小明度跳差",
+      "status": "supported",
+      "core_principle": "低饱和且偏浅的彩色宜保留轻盈过渡。",
+      "applies_when": [
+        "浅雾蓝等与黑裤呈断层，目标清爽"
+      ],
+      "decision_actions": [
+        "试浅灰、米白或浅水洗裤",
+        "帽包呼应裤子，鞋也可接上衣"
+      ],
+      "failure_modes": [
+        "不看明度，所有彩色都配黑"
+      ],
+      "exceptions": [
+        "深而灰的颜色不自动归此类，若裤子固定深色用T06"
+      ],
+      "supporting_cases": [
+        "V001-27",
+        "V001-21"
+      ],
+      "source_videos": [
+        "video_001"
+      ],
+      "consensus_level": "single_source_supported"
+    },
+    {
+      "id": "T06",
+      "title": "让裤色在上身再出现",
+      "status": "supported",
+      "core_principle": "上下差异大时，重复一点裤色给视线一个连接点。",
+      "applies_when": [
+        "裤与外套色差明显，或衣裤鞋分成三截"
+      ],
+      "decision_actions": [
+        "内领、衬衫门襟或短边选裤子同系",
+        "全闭用帽、包或斜带代替，鞋可顺裤或取拉链色",
+        "蓝棕两色可用蓝包接裤、棕鞋接大衣，或把两色都放进小格纹。"
+      ],
+      "failure_modes": [
+        "只在脚下重复，腰上仍完全断开"
+      ],
+      "exceptions": [
+        "上下已粘连先用T01或T02，避免一味复制"
+      ],
+      "supporting_cases": [
+        "V001-09",
+        "V001-21",
+        "V001-25",
+        "V001-28",
+        "V002-01",
+        "V002-02",
+        "V002-08",
+        "V002-09",
+        "V002-12",
+        "V002-13"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "T07",
+      "title": "多色图案先内部取色",
+      "status": "supported",
+      "core_principle": "图案已有颜色关系，取其中一色移到大件，或分配给几处皮件。",
+      "applies_when": [
+        "迷彩、格纹等已经承担图案焦点"
+      ],
+      "decision_actions": [
+        "取图案里的安静底色给裤子，次色给鞋",
+        "上装素且全闭时可把纹样移到裤子",
+        "格大衣下保留白裤时，抽出格中棕色分给内领、腰带和鞋包。"
+      ],
+      "failure_modes": [
+        "上下都复杂，或把纯色原样铺满全身"
+      ],
+      "exceptions": [
+        "纯色无内部层次，改试明度差"
+      ],
+      "supporting_cases": [
+        "V001-05",
+        "V001-11",
+        "V001-12",
+        "V001-26",
+        "V002-07"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "T08",
+      "title": "一个主点缀可以多次出现",
+      "status": "supported",
+      "core_principle": "重复同一色相能串联远处细节，面积决定谁先被看见。",
+      "applies_when": [
+        "需要焦点或已有多个不关联的跳色"
+      ],
+      "decision_actions": [
+        "选最想保留的一个点缀，撤掉竞争色",
+        "鞋帽包中少量重复，检查近脸与脚下有无呼应",
+        "撞色太满先把衬衫扎入，解扣露出中性底色，再决定是否加配件。"
+      ],
+      "failure_modes": [
+        "棕格边和孤立红鞋分散视线，胸前图案又抢戏"
+      ],
+      "exceptions": [
+        "外套已是鲜色主角时无需增色，用裤色配件即可",
+        "一个点缀也可只出现一次，如V003-04的蓝围巾。"
+      ],
+      "supporting_cases": [
+        "V001-02",
+        "V001-06",
+        "V001-25",
+        "V001-26",
+        "V001-27",
+        "V001-29",
+        "V002-07",
+        "V002-11",
+        "V002-15",
+        "V003-03",
+        "V003-04",
+        "V004-01"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_003",
+        "video_004"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "T09",
+      "title": "蓝棕冷暖用小面积串联",
+      "status": "supported",
+      "core_principle": "两块冷暖色可以拉开，过渡色负责让它们有联系。",
+      "applies_when": [
+        "蓝牛仔或蓝羽绒配卡其、棕，或反向棕大衣配蓝裤"
+      ],
+      "decision_actions": [
+        "先固定冷暖两块，试在领、襟或摆重复裤色",
+        "有双色格就一件接两端，格面抢眼先合襟，余量够再加灰针织",
+        "外套闭合则用包或帽复用其中一色"
+      ],
+      "failure_modes": [
+        "上下各一整块，或中间整片格纹成了第三个主角"
+      ],
+      "exceptions": [
+        "目标轻柔低反差优先T05。灰针织压蓝棕格仅V002-13演示，不强加。"
+      ],
+      "supporting_cases": [
+        "V001-21",
+        "V002-01",
+        "V002-08",
+        "V002-09",
+        "V002-13"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002"
+      ],
+      "consensus_level": "multi_source_consensus"
+    }
+  ]
+}

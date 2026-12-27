@@ -1,0 +1,24 @@
+{
+  "active_version": "1.1.0",
+  "previous_version": "1.0.0",
+  "rules_dir": "knowledge/rules/v1.1.0",
+  "domains": [
+    "layering",
+    "tonal-color",
+    "volume-fabric",
+    "style-coherence"
+  ],
+  "corpus_files": [
+    "knowledge/corpus/video_001_looks.jsonl",
+    "knowledge/corpus/video_002_looks.jsonl",
+    "knowledge/corpus/video_003_looks.jsonl",
+    "knowledge/corpus/video_004_looks.jsonl"
+  ],
+  "version": "1.1.0",
+  "corpus": [
+    "knowledge/corpus/video_001_looks.jsonl",
+    "knowledge/corpus/video_002_looks.jsonl",
+    "knowledge/corpus/video_003_looks.jsonl",
+    "knowledge/corpus/video_004_looks.jsonl"
+  ]
+}

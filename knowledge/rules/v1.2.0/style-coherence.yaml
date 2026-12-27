@@ -1,0 +1,212 @@
+{
+  "domain": "style-coherence",
+  "rules": [
+    {
+      "id": "S01",
+      "title": "先定正式度，再配裤和鞋",
+      "status": "supported",
+      "core_principle": "主角的裁剪和表面质感决定裤鞋应延续哪种气质。",
+      "applies_when": [
+        "颜色已经连贯，整套仍像来自不同场合"
+      ],
+      "decision_actions": [
+        "先选休闲、通勤、复古或锐利，保留主角换裤鞋再看内搭",
+        "同一灰帽衫，工装裤板鞋背包偏休闲，灰西裤皮鞋手提包偏通勤"
+      ],
+      "failure_modes": [
+        "只追求同色，忽略鞋头、光泽和裤线"
+      ],
+      "exceptions": [
+        "有意混搭时至少重复一处颜色、材质或线条。"
+      ],
+      "supporting_cases": [
+        "V001-24",
+        "V002-04",
+        "V002-09",
+        "V002-10",
+        "V004-01",
+        "V004-02",
+        "V004-03"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_004"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "S02",
+      "title": "正肩微优雅皮衣接西裤",
+      "status": "supported",
+      "core_principle": "正肩、平整皮面和精致内里适合利落裤线。",
+      "applies_when": [
+        "正肩短皮衣要保留微优雅，却配了卫裤板鞋"
+      ],
+      "decision_actions": [
+        "先换黑西裤和尖头皮鞋，保留白T比较",
+        "若白面太抢，再换细节克制的黑衬衫，可少露红里"
+      ],
+      "failure_modes": [
+        "上下仍分别偏精致和运动，或衬衫图案盖过外套"
+      ],
+      "exceptions": [
+        "休闲目标允许板鞋。刷蜡机车查S04。"
+      ],
+      "supporting_cases": [
+        "V004-01"
+      ],
+      "source_videos": [
+        "video_004"
+      ],
+      "consensus_level": "single_source_supported"
+    },
+    {
+      "id": "S03",
+      "title": "做旧毛里牛仔接旧感靴",
+      "status": "supported",
+      "core_principle": "水洗、毛里和格纹适合有使用感的鞋面。",
+      "applies_when": [
+        "羊羔绒牛仔走复古工装路线，亮面尖鞋过于正式"
+      ],
+      "decision_actions": [
+        "较宽牛仔接厚度，深格衬衫过渡两种水洗",
+        "试哑旧皮鞋、旧感皮靴或黄靴，先选已有款"
+      ],
+      "failure_modes": [
+        "脚下抛光和尖线抢走整套粗粝感"
+      ],
+      "exceptions": [
+        "追求精致反差时可保留亮鞋，另用皮件呼应。"
+      ],
+      "supporting_cases": [
+        "V004-02"
+      ],
+      "source_videos": [
+        "video_004"
+      ],
+      "consensus_level": "single_source_supported"
+    },
+    {
+      "id": "S04",
+      "title": "刷蜡上装接黑牛仔和窄长靴",
+      "status": "supported",
+      "core_principle": "黑牛仔的质地与尖头靴的方向可以延续刷蜡的锐利感。",
+      "applies_when": [
+        "刷蜡棉服或机车夹克，目标冷峻利落"
+      ],
+      "decision_actions": [
+        "换黑牛仔，露带扣，试尖头切尔西或舒适的窄长黑靴",
+        "全黑机车已有光泽和线条可停。酒红双领想加强造型，可用同组深色手套、墨镜或包"
+      ],
+      "failure_modes": [
+        "大圆头压住裤口，或亮围巾遮住关键领线"
+      ],
+      "exceptions": [
+        "两条为同博主不同实穿。基础黑棉服缺焦点时可另走T02。"
+      ],
+      "supporting_cases": [
+        "V003-02",
+        "V004-03"
+      ],
+      "source_videos": [
+        "video_003",
+        "video_004"
+      ],
+      "consensus_level": "multi_source_consensus"
+    },
+    {
+      "id": "S05",
+      "title": "鞋包皮带用同组色收尾",
+      "status": "supported",
+      "core_principle": "隔开的皮件重复一色能减少零散色块。",
+      "applies_when": [
+        "腰带可见且鞋包没有明确配色，尤其是白底或撞色套装"
+      ],
+      "decision_actions": [
+        "从领口、裤子或上衣取黑或棕，鞋包皮带同色起试",
+        "没有包就让鞋和腰带呼应，镜前检查带扣是否突兀"
+      ],
+      "failure_modes": [
+        "为了凑齐三件额外添包，或额外亮带切断腰位"
+      ],
+      "exceptions": [
+        "V002-08蓝包配棕鞋分别接裤和大衣，V003-02黑鞋包接棕带手套也成立。"
+      ],
+      "supporting_cases": [
+        "V002-07",
+        "V002-09",
+        "V002-11",
+        "V002-15",
+        "V002-16",
+        "V003-01"
+      ],
+      "source_videos": [
+        "video_002",
+        "video_003"
+      ],
+      "consensus_level": "multi_source_consensus",
+      "personal_adaptation": "通勤有携带需求或明确指定时才用包。无包时用鞋和腰带呼应，保留完整肩线。"
+    },
+    {
+      "id": "S06",
+      "title": "基础小立领试帽子修饰肩颈",
+      "status": "supported",
+      "core_principle": "帽兜可以调整领到肩的可见轮廓。",
+      "applies_when": [
+        "本人觉得小立领空，或自述窄肩、溜肩且想改变肩颈观感"
+      ],
+      "decision_actions": [
+        "试同色巴拉克拉法帽，对比戴起、放到颈侧和不戴",
+        "想留竖线可另试长带，收好过长尾端"
+      ],
+      "failure_modes": [
+        "颈侧堆厚影响转头，或带尾妨碍行走"
+      ],
+      "exceptions": [
+        "不从照片推断体态缺陷。已有厚帽或毛领就先减层。"
+      ],
+      "supporting_cases": [
+        "V003-03"
+      ],
+      "source_videos": [
+        "video_003"
+      ],
+      "consensus_level": "single_source_supported"
+    },
+    {
+      "id": "S07",
+      "title": "上简下繁，基础套装按需加焦点",
+      "status": "supported",
+      "core_principle": "把变化留给仍然看得见且比较空的位置。",
+      "applies_when": [
+        "素色上装全闭，或整身基础款过于平淡"
+      ],
+      "decision_actions": [
+        "试一条有低对比纹样、拉链或工装细节的裤子",
+        "若裤子也素，换一处配件或一组同调细节，退后看主次"
+      ],
+      "failure_modes": [
+        "帽包、亮鞋和印花裤各自抢眼"
+      ],
+      "exceptions": [
+        "上装强彩用T04，机车夹克已有焦点用S04，优先保暖。"
+      ],
+      "supporting_cases": [
+        "V001-05",
+        "V001-26",
+        "V002-03",
+        "V002-09",
+        "V003-03",
+        "V003-04"
+      ],
+      "source_videos": [
+        "video_001",
+        "video_002",
+        "video_003"
+      ],
+      "consensus_level": "multi_source_consensus"
+    }
+  ],
+  "version": "1.2.0"
+}

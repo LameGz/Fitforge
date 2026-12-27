@@ -1,0 +1,3896 @@
+{
+  "version": "2.0.0",
+  "scope": "public",
+  "media_policy": {
+    "images_only": true,
+    "allow_video": false
+  },
+  "capabilities": {
+    "version": "2.0.0",
+    "offline": [
+      "wardrobe",
+      "styling_rules",
+      "image_references"
+    ],
+    "connection": "以下是接口契约。套件离线可读，实时调用需要另行连接和授权，先检查宿主工具列表。",
+    "api_v1": [
+      {
+        "method": "GET",
+        "path": "/api/v1/context",
+        "description": "读取规则、画像与衣物上下文"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/wardrobe",
+        "description": "查询现役衣橱"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/wishlist",
+        "description": "查询待购单品"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/evaluate",
+        "description": "按 item_ids 评估一套搭配"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/recommend",
+        "description": "按天气、场景和锚点推荐搭配"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/chat",
+        "description": "提交 message 与可选天气进行穿搭咨询"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/openapi-guide",
+        "description": "读取接口指南"
+      }
+    ],
+    "api_v2": [
+      {
+        "method": "GET",
+        "path": "/api/session",
+        "description": "读取会话状态"
+      },
+      {
+        "method": "POST",
+        "path": "/api/owner/unlock",
+        "description": "解锁所有者会话"
+      },
+      {
+        "method": "POST",
+        "path": "/api/owner/lock",
+        "description": "锁定会话"
+      },
+      {
+        "method": "GET",
+        "path": "/api/demo/archetypes",
+        "description": "列举虚构体型"
+      },
+      {
+        "method": "GET",
+        "path": "/api/demo/archetypes/{archetype_id}",
+        "description": "读取演示衣橱和示例"
+      },
+      {
+        "method": "POST",
+        "path": "/api/demo/onboarding",
+        "description": "生成演示风格卡"
+      },
+      {
+        "method": "POST",
+        "path": "/api/demo/critique",
+        "description": "评估演示搭配"
+      },
+      {
+        "method": "GET",
+        "path": "/api/critiques/{critique_id}",
+        "description": "只读查询评价"
+      },
+      {
+        "method": "POST",
+        "path": "/api/critic/review",
+        "description": "视觉评价和单件调整"
+      },
+      {
+        "method": "POST",
+        "path": "/api/critic/fix",
+        "description": "排列调整选项"
+      },
+      {
+        "method": "GET",
+        "path": "/api/anatomy/cards",
+        "description": "筛选视觉解剖卡"
+      },
+      {
+        "method": "POST",
+        "path": "/api/daily/checkin",
+        "description": "记录穿着"
+      },
+      {
+        "method": "GET",
+        "path": "/api/daily/calendar",
+        "description": "查询月历"
+      },
+      {
+        "method": "POST",
+        "path": "/api/daily/laundry/{item_id}",
+        "description": "更新洗涤状态"
+      },
+      {
+        "method": "GET",
+        "path": "/api/daily/formulas",
+        "description": "查询常穿公式"
+      },
+      {
+        "method": "GET",
+        "path": "/api/muse/status",
+        "description": "查询套件状态"
+      },
+      {
+        "method": "POST",
+        "path": "/api/muse/rebuild",
+        "description": "重建套件"
+      },
+      {
+        "method": "GET",
+        "path": "/api/muse/download/{scope}",
+        "description": "按权限下载套件"
+      }
+    ],
+    "fastmcp": {
+      "transports": [
+        "stdio",
+        "streamable-http"
+      ],
+      "tools": [
+        {
+          "name": "get_wardrobe",
+          "description": "读取现役衣物",
+          "parameters": [],
+          "required": []
+        },
+        {
+          "name": "get_today_context",
+          "description": "获取当日搭配上下文",
+          "parameters": [
+            "city"
+          ],
+          "required": []
+        },
+        {
+          "name": "retrieve_visual_references",
+          "description": "检索视觉解剖案例",
+          "parameters": [
+            "item_ids",
+            "archetype"
+          ],
+          "required": [
+            "item_ids"
+          ]
+        },
+        {
+          "name": "suggest_outfit",
+          "description": "按条件建议一套穿搭",
+          "parameters": [
+            "weather",
+            "occasion",
+            "anchor_item_id",
+            "include_wishlist"
+          ],
+          "required": []
+        },
+        {
+          "name": "critique_outfit",
+          "description": "诊断一套穿搭并给出依据",
+          "parameters": [
+            "item_ids",
+            "weather",
+            "occasion",
+            "use_vlm"
+          ],
+          "required": [
+            "item_ids"
+          ]
+        },
+        {
+          "name": "preview_outfit_repair",
+          "description": "预览单件调整效果",
+          "parameters": [
+            "item_ids",
+            "locked_item_ids",
+            "weather",
+            "allow_wishlist"
+          ],
+          "required": [
+            "item_ids"
+          ]
+        },
+        {
+          "name": "record_wear",
+          "description": "记录穿着，写入前需确认",
+          "parameters": [
+            "item_ids",
+            "rating",
+            "would_repeat",
+            "date",
+            "notes"
+          ],
+          "required": [
+            "item_ids",
+            "rating",
+            "would_repeat"
+          ]
+        },
+        {
+          "name": "record_feedback",
+          "description": "记录用户反馈，写入前需确认",
+          "parameters": [
+            "outfit_id",
+            "rating",
+            "would_repeat",
+            "notes"
+          ],
+          "required": [
+            "outfit_id",
+            "rating",
+            "would_repeat"
+          ]
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "domain": "layering",
+      "id": "L01",
+      "title": "有袖外层逐层包住",
+      "status": "supported",
+      "core_principle": "内层控制多余布量，中层留活动空间，外层决定轮廓。",
+      "applies_when": [
+        "有袖硬外套或冬季三层，内袖和腰腹易堆"
+      ],
+      "failure_modes": [
+        "落肩肥大打底加厚毛衣顶住外壳，衣摆层层外翻"
+      ],
+      "exceptions": [
+        "温暖时省中层，蓬松无袖外层另看L02"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L02",
+      "title": "马甲看可见袖量",
+      "status": "supported",
+      "core_principle": "马甲外穿时，袖子属于可见轮廓。",
+      "applies_when": [
+        "躯干蓬松而手臂只剩紧贴一层"
+      ],
+      "failure_modes": [
+        "躯干鼓、袖管突然变细"
+      ],
+      "exceptions": [
+        "薄马甲夹在夹克里只负责过渡，不要额外加厚袖"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L03",
+      "title": "给颈前留出开口",
+      "status": "supported",
+      "core_principle": "让一层负责领型，避免高领、毛领、花纹在下巴处叠成几道。",
+      "applies_when": [
+        "高立领或毛领在颈前拥挤"
+      ],
+      "failure_modes": [
+        "高毛衣领顶着外毛领，条纹分割领口"
+      ],
+      "exceptions": [
+        "怕冷或不愿露肤可保留高领，简化外领和图案",
+        "两层立领能错开且不顶下巴，可走L07。"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L04",
+      "title": "下摆只标一次腰位",
+      "status": "supported",
+      "core_principle": "露边用于确定边界，已有收腰就保护那道线。",
+      "applies_when": [
+        "长内摆压低比例，或上下近色腰位模糊"
+      ],
+      "failure_modes": [
+        "整圈宽亮边形成第二条低腰线"
+      ],
+      "exceptions": [
+        "刻意长层次可留长摆，先确认分界符合目标",
+        "平直全闭款腰位消失，可像V002-01收抽绳同时试短白边。已有清楚收口再露长亮边则撤，比较V001-26与V003-04。"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L05",
+      "title": "用门襟分开横向宽面",
+      "status": "supported",
+      "core_principle": "两条纵边或小V能切开宽肩、绗缝与厚面。",
+      "applies_when": [
+        "肩外撑、前片整块或内外紧连",
+        "上半部需闭合，腰间可以开口"
+      ],
+      "failure_modes": [
+        "只换浅色却仍整面封死"
+      ],
+      "exceptions": [
+        "需全闭就用斜包带、裤纹或围巾替代，勿为露层牺牲保暖"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L06",
+      "title": "中层先指定任务",
+      "status": "supported",
+      "core_principle": "中层可以改变颜色相邻关系，或连接风格与材质。",
+      "applies_when": [
+        "内外近色粘连、反差过猛或风格脱节"
+      ],
+      "failure_modes": [
+        "加层后既看不见又把前片顶鼓"
+      ],
+      "exceptions": [
+        "空间不足用领边或配件接色，不强求三件"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L07",
+      "title": "同色立领错层，腰间开小口",
+      "status": "supported",
+      "core_principle": "同色领可以靠明度和高度分开。",
+      "applies_when": [
+        "两层立领薄而能错开，目标是保留冷峻感"
+      ],
+      "failure_modes": [
+        "两道硬领齐顶下巴或露带后灌风"
+      ],
+      "exceptions": [
+        "厚毛领或怕冷时退回L03，拉好外层。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T01",
+      "title": "同色底拉开一档",
+      "status": "supported",
+      "core_principle": "同一色相允许有不同深浅，先让大面积分得开。",
+      "applies_when": [
+        "全高明度发平或近色上下失去腰位",
+        "同色内外领融在一起，或全浅大件锁定"
+      ],
+      "failure_modes": [
+        "每件都浅又都平滑，腰位读不出"
+      ],
+      "exceptions": [
+        "浅色需保留轻盈感时先用质地或局部深线，避免硬切黑裤",
+        "上下牛仔已有跳差时停止加深，改用L06隔开。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T02",
+      "title": "全暗把亮处往上放",
+      "status": "supported",
+      "core_principle": "靠近脸的小亮区可以提高视觉重心，过渡灰能缓和跳差。",
+      "applies_when": [
+        "全低明度或黑色内外粘连"
+      ],
+      "failure_modes": [
+        "只提亮鞋，视线仍在脚边",
+        "把灰黑深浅误称彩度高低"
+      ],
+      "exceptions": [
+        "刻意全黑用光泽或纹理差，不必加白",
+        "刷蜡机车已靠光泽、带扣与鞋尖形成焦点时按S04停手。",
+        "个人推演（非视频原例） · 肤发对比高且深色面料有明显肌理差时，靠绞花、哑光和光面分层，保留全暗轮廓。黑白分界或树莓红与黑边也能呼应五官。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T03",
+      "title": "浅色膨胀时保留深中心",
+      "status": "supported",
+      "core_principle": "在浅框内露出较窄深面，可减小连续浅色面积。",
+      "applies_when": [
+        "浅外套显得向两侧扩张且能看见内层"
+      ],
+      "failure_modes": [
+        "黑内搭被完全遮住，仍期待中心变窄"
+      ],
+      "exceptions": [
+        "浅淡彩色以清爽为目标时优先T05，厚灰同色粘连也可反向提亮内领"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T04",
+      "title": "强彩让下装退后",
+      "status": "supported",
+      "core_principle": "大面积鲜艳上衣已有视觉冲击，深素底让主角清楚。",
+      "applies_when": [
+        "鲜亮彩色外套与浅亮或繁复下装同时抢眼"
+      ],
+      "failure_modes": [
+        "下装又亮又有大印花，两个焦点争抢"
+      ],
+      "exceptions": [
+        "只在小面积点彩时看T08，浅淡彩色另看T05",
+        "个人推演（非视频原例） · 晴天、高肤发对比、树莓酒红硬壳、纯色无工装侧袋的直筒白牛仔、黑色内层和黑鞋同时成立时，可试高对比城市搭法。雨天或亮裤有侧袋则回到深素底。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T05",
+      "title": "浅淡彩缩小明度跳差",
+      "status": "supported",
+      "core_principle": "低饱和且偏浅的彩色宜保留轻盈过渡。",
+      "applies_when": [
+        "浅雾蓝等与黑裤呈断层，目标清爽"
+      ],
+      "failure_modes": [
+        "不看明度，所有彩色都配黑"
+      ],
+      "exceptions": [
+        "深而灰的颜色不自动归此类，若裤子固定深色用T10"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T06",
+      "title": "同色号不同材质过渡",
+      "status": "supported",
+      "core_principle": "相邻上身层同色系，用不同材质、纹理或明度分开边界。",
+      "applies_when": [
+        "由外向内比较相邻上衣，目标是同调且能看清层次。"
+      ],
+      "failure_modes": [
+        "同色同料同明度糊成一片",
+        "仅因字段缺失造成材质集合不同，需复核实物"
+      ],
+      "exceptions": [
+        "冷暖两层不能按同调计分。无彩色跨明度档位改看T01、T02。",
+        "V001-30 支持灰色织物的视觉过渡。原片没有量化色板，不能据此反推引擎阈值。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T07",
+      "title": "多色图案先内部取色",
+      "status": "supported",
+      "core_principle": "图案已有颜色关系，取其中一色移到大件，或分配给几处皮件。",
+      "applies_when": [
+        "迷彩、格纹等已经承担图案焦点"
+      ],
+      "failure_modes": [
+        "上下都复杂，或把纯色原样铺满全身"
+      ],
+      "exceptions": [
+        "纯色无内部层次，改试明度差"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T08",
+      "title": "暗色基底 + 局部吸睛焦点",
+      "status": "supported",
+      "core_principle": "暗底优先只留一个主焦点。其他底色可复用同一色相，避免多个色块争抢。",
+      "applies_when": [
+        "暗外套和暗下装需要一个局部焦点",
+        "需要焦点或已有多个不关联的跳色"
+      ],
+      "failure_modes": [
+        "棕格边和孤立红鞋分散视线，胸前图案又抢戏"
+      ],
+      "exceptions": [
+        "外套已是鲜色主角时无需增色，用裤色配件即可",
+        "一个点缀也可只出现一次，如V003-04的蓝围巾。",
+        "重复同色仅属人工造型建议。多个候选件、银扣反光或单纯白领提亮不自动触发。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T09",
+      "title": "蓝棕冷暖用小面积串联",
+      "status": "supported",
+      "core_principle": "两块冷暖色可以拉开，过渡色负责让它们有联系。",
+      "applies_when": [
+        "蓝牛仔或蓝羽绒配卡其、棕，或反向棕大衣配蓝裤"
+      ],
+      "failure_modes": [
+        "上下各一整块，或中间整片格纹成了第三个主角"
+      ],
+      "exceptions": [
+        "目标轻柔低反差优先T05。灰针织压蓝棕格仅V002-13演示，不强加。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T10",
+      "title": "让裤色在上身再出现",
+      "status": "supported",
+      "core_principle": "上下差异大时，重复一点裤色给视线一个连接点。",
+      "applies_when": [
+        "裤与外套色差明显，或衣裤鞋分成三截"
+      ],
+      "failure_modes": [
+        "只在脚下重复，腰上仍完全断开"
+      ],
+      "exceptions": [
+        "上下已粘连先用T01或T02，避免一味复制"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V01",
+      "title": "看裤口能否接住上衣",
+      "status": "supported",
+      "core_principle": "上衣体积大时，裤腿要有足够宽度延续到鞋。",
+      "applies_when": [
+        "宽肩、大袖或松毛衣下接紧裤、收脚裤"
+      ],
+      "failure_modes": [
+        "上圆下尖如萝卜，或腿根宽但脚口急收"
+      ],
+      "exceptions": [
+        "保留修身裤时缩短并减薄上层，刻意反差按用户偏好",
+        "合身皮衣的反向问题见V07。短宽收口可放裤摆，整片外撑又叠外弧则查V04。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V02",
+      "title": "软上衣找能立住的裤线",
+      "status": "supported",
+      "core_principle": "支撑来自面料挺度或清晰的垂线。",
+      "applies_when": [
+        "软卫衣、毛衣、蓬松棉服遇到塌软裤"
+      ],
+      "failure_modes": [
+        "上下都塌像睡衣，蓬松棉服加束脚裤像拳击服"
+      ],
+      "exceptions": [
+        "直筒卫裤能保持轮廓时可用，休闲目标可放松"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V03",
+      "title": "顺滑面用质地分层",
+      "status": "supported",
+      "core_principle": "相同光泽、垂感和近似明度叠加会抹平边界。",
+      "applies_when": [
+        "上下都顺滑或同质近色，层次不足"
+      ],
+      "failure_modes": [
+        "只换相近颜色，反光和垂感仍连成平板"
+      ],
+      "exceptions": [
+        "成套面料要保留时用不同质感的内层分隔",
+        "想统一复古质感可同用牛仔，先用深浅或格衫隔开两面。参见V06和L06的风格分支。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V04",
+      "title": "横向外扩时减少第二段弧线",
+      "status": "supported",
+      "core_principle": "量感足够与轮廓外鼓是两个变量。",
+      "applies_when": [
+        "外撑肩、毛里、绗缝横向突出"
+      ],
+      "failure_modes": [
+        "为平衡而一味加宽、侧袋鼓起，上下两段外扩"
+      ],
+      "exceptions": [
+        "刻意茧形可保留弧线，缩小上层外扩量",
+        "短宽上衣若已明显收腰，裤线可从腰向下渐放。窄皮衣遇大外弧另查V07。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V05",
+      "title": "裤长和鞋量一起收尾",
+      "status": "supported",
+      "core_principle": "脚下决定裤线在哪停，鞋的体积和颜色可分开调。",
+      "applies_when": [
+        "裤脚短断、堆叠，或鞋成了最重的一块"
+      ],
+      "failure_modes": [
+        "厚鞋吞掉轻裤，换长裤却堆在鞋面"
+      ],
+      "exceptions": [
+        "刻意露踝或鞋是主角时允许截断，保留其他呼应"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V06",
+      "title": "用线条与材质接风格",
+      "status": "supported",
+      "core_principle": "廓形方向和质地共同决定上下是否像同一套。",
+      "applies_when": [
+        "利落皮夹克配居家条纹或松垮堆褶裤",
+        "同色裤鞋仍显突兀，或想改变整套正式度"
+      ],
+      "failure_modes": [
+        "只换裤色，松垮感仍在"
+      ],
+      "exceptions": [
+        "刻意混搭保留一处共同质地或颜色即可",
+        "上面工装建议针对休闲复古路线，微优雅可用西裤。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V07",
+      "title": "合身短皮衣先减裤侧外弧",
+      "status": "supported",
+      "core_principle": "上身窄直、下方突然鼓起会把重心推低。",
+      "applies_when": [
+        "Slim-Fit皮衣配宽弯刀裤出现上窄下鼓的不倒翁轮廓"
+      ],
+      "failure_modes": [
+        "把所有皮衣都配大弯刀裤，或一味换成紧腿裤"
+      ],
+      "exceptions": [
+        "毛里厚、落肩宽的外套从V01起步。用户锁定弯刀裤时可试增加上装肩袖余量，属推演。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S01",
+      "title": "先定正式度，再配裤和鞋",
+      "status": "supported",
+      "core_principle": "主角的裁剪和表面质感决定裤鞋应延续哪种气质。",
+      "applies_when": [
+        "颜色已经连贯，整套仍像来自不同场合"
+      ],
+      "failure_modes": [
+        "只追求同色，忽略鞋头、光泽和裤线"
+      ],
+      "exceptions": [
+        "有意混搭时至少重复一处颜色、材质或线条。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S02",
+      "title": "正肩微优雅皮衣接西裤",
+      "status": "supported",
+      "core_principle": "正肩、平整皮面和精致内里适合利落裤线。",
+      "applies_when": [
+        "正肩短皮衣要保留微优雅，却配了卫裤板鞋"
+      ],
+      "failure_modes": [
+        "上下仍分别偏精致和运动，或衬衫图案盖过外套"
+      ],
+      "exceptions": [
+        "休闲目标允许板鞋。刷蜡机车查S04。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S03",
+      "title": "做旧毛里牛仔接旧感靴",
+      "status": "supported",
+      "core_principle": "水洗、毛里和格纹适合有使用感的鞋面。",
+      "applies_when": [
+        "羊羔绒牛仔走复古工装路线，亮面尖鞋过于正式"
+      ],
+      "failure_modes": [
+        "脚下抛光和尖线抢走整套粗粝感"
+      ],
+      "exceptions": [
+        "追求精致反差时可保留亮鞋，另用皮件呼应。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S04",
+      "title": "刷蜡上装接黑牛仔和窄长靴",
+      "status": "supported",
+      "core_principle": "黑牛仔的质地与尖头靴的方向可以延续刷蜡的锐利感。",
+      "applies_when": [
+        "刷蜡棉服或机车夹克，目标冷峻利落"
+      ],
+      "failure_modes": [
+        "大圆头压住裤口，或亮围巾遮住关键领线"
+      ],
+      "exceptions": [
+        "两条为同博主不同实穿。基础黑棉服缺焦点时可另走T02。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S05",
+      "title": "鞋包皮带用同组色收尾",
+      "status": "supported",
+      "core_principle": "隔开的皮件重复一色能减少零散色块。",
+      "applies_when": [
+        "腰带可见且鞋包没有明确配色，尤其是白底或撞色套装"
+      ],
+      "failure_modes": [
+        "为了凑齐三件额外添包，或额外亮带切断腰位"
+      ],
+      "exceptions": [
+        "V002-08蓝包配棕鞋分别接裤和大衣，V003-02黑鞋包接棕带手套也成立。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S06",
+      "title": "基础小立领试帽子修饰肩颈",
+      "status": "supported",
+      "core_principle": "帽兜可以调整领到肩的可见轮廓。",
+      "applies_when": [
+        "本人觉得小立领空，或自述窄肩、溜肩且想改变肩颈观感"
+      ],
+      "failure_modes": [
+        "颈侧堆厚影响转头，或带尾妨碍行走"
+      ],
+      "exceptions": [
+        "不从照片推断体态缺陷。已有厚帽或毛领就先减层。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S07",
+      "title": "上简下繁，基础套装按需加焦点",
+      "status": "supported",
+      "core_principle": "把变化留给仍然看得见且比较空的位置。",
+      "applies_when": [
+        "素色上装全闭，或整身基础款过于平淡"
+      ],
+      "failure_modes": [
+        "帽包、亮鞋和印花裤各自抢眼"
+      ],
+      "exceptions": [
+        "上装强彩用T04，机车夹克已有焦点用S04，优先保暖。"
+      ]
+    }
+  ],
+  "rules_version": "2.0.0",
+  "atlas": {
+    "cards": [
+      {
+        "card_id": "AN-01",
+        "title": "深藏青短夹克 × 冰蓝翻领条纹 Polo × 高腰本白直筒",
+        "source_case": "V005-02",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "L03",
+          "L04",
+          "L05",
+          "T01",
+          "T07",
+          "T09",
+          "T10",
+          "V01"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "正肩明线短夹克",
+            "fit": "正肩明线勾住袖山",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "棕蓝条纹针织 Polo",
+            "fit": "条纹全扎到银扣上方",
+            "closure": "v_open"
+          },
+          {
+            "role": "bottom",
+            "desc": "高腰重磅直筒白裤",
+            "fit": "白裤自高腰直落"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑色德比",
+            "fit": "德比宽底压稳浅裤"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 3.5,
+            "desc": "外翻冰蓝领"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          },
+          {
+            "point": "v_placket",
+            "amount_cm": 12,
+            "desc": "V 口开至胸骨中段"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "深藏青",
+              "hex": "#1C293E",
+              "ratio": 0.41871
+            }
+          ],
+          "bridge": [
+            {
+              "name": "蓝棕条纹",
+              "hex": "#68859D",
+              "ratio": 0.06187
+            }
+          ],
+          "accent": [
+            {
+              "name": "冰川蓝",
+              "hex": "#ACD5EB",
+              "ratio": 0.06598
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "本白",
+              "hex": "#EEEAE0",
+              "ratio": 0.45344
+            }
+          ],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "冰蓝翻领接浅裤，蓝棕细条跨过深浅两块。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "正肩明线勾住袖山",
+          "A2_waist": "条纹全扎到银扣上方",
+          "A3_trouser": "白裤自高腰直落",
+          "A4_shoe_hem": "德比宽底压稳浅裤"
+        },
+        "texture_axes": [
+          "明线挺棉",
+          "细针横纹",
+          "微光编织带"
+        ],
+        "counterfactual": [
+          "若条纹放出盖住扣头，腰线失踪（C2）。",
+          "若裤脚再放长一折，黑色德比的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "深藏青外层按肩点选宽，抱臂检查背量，条纹全扎到银扣上方。",
+          "slim_clean": "用明线挺棉保留肩角，白裤自高腰直落。",
+          "retro_stocky": "让正肩明线短夹克两侧门襟顺直下落，坐下复查腰部余量，德比宽底压稳浅裤。"
+        },
+        "anti_pattern_id": "AP-01",
+        "one_line_lesson": "领尖盖住深领，条纹在银扣前停笔。",
+        "image": "images/diagrams/AN-01_diagram.png",
+        "sha256": "275dd1180830683367d114150911d1b1765f6ad56bbd6aaee7e871060296af14"
+      },
+      {
+        "card_id": "AN-02",
+        "title": "深棕磨砂 × 深藏青薄拉链 × 白 T 三层",
+        "source_case": "V005-01",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L01",
+          "L03",
+          "L05",
+          "L06",
+          "T02",
+          "T09",
+          "T10",
+          "V03"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "哑光磨砂短夹克",
+            "fit": "肩点收准留背量",
+            "closure": "open"
+          },
+          {
+            "role": "mid_layer",
+            "desc": "深藏青薄拉链开衫",
+            "fit": "拉链止于腰头",
+            "closure": "half_zip"
+          },
+          {
+            "role": "top",
+            "desc": "白圆领 T",
+            "fit": "拉链止于腰头",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "砂色直筒裤",
+            "fit": "砂裤前褶向下展开"
+          },
+          {
+            "role": "shoes",
+            "desc": "咖啡皮鞋",
+            "fit": "咖啡圆头接裤线"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 1.5,
+            "desc": "白领边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "深棕",
+              "hex": "#50372D",
+              "ratio": 0.39728
+            }
+          ],
+          "bridge": [
+            {
+              "name": "藏青",
+              "hex": "#243552",
+              "ratio": 0.13998
+            }
+          ],
+          "accent": [
+            {
+              "name": "白",
+              "hex": "#F9F7EE",
+              "ratio": 0.01255
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "浅砂",
+              "hex": "#C9BBA3",
+              "ratio": 0.45019
+            }
+          ],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "暖棕鞋接外框，白领在藏青和浅砂间留出亮点。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "肩点收准留背量",
+          "A2_waist": "拉链止于腰头",
+          "A3_trouser": "砂裤前褶向下展开",
+          "A4_shoe_hem": "咖啡圆头接裤线"
+        },
+        "texture_axes": [
+          "细绒哑面",
+          "平滑细针",
+          "软棉罗纹"
+        ],
+        "counterfactual": [
+          "若换同暗黑领，胸前白三角消失（C1）。",
+          "若裤脚再放长一折，咖啡皮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "深棕外层按肩点选宽，抱臂检查背量，拉链止于腰头。",
+          "slim_clean": "用细绒哑面保留肩角，砂裤前褶向下展开。",
+          "retro_stocky": "让哑光磨砂短夹克两侧门襟顺直下落，坐下复查腰部余量，咖啡圆头接裤线。"
+        },
+        "anti_pattern_id": "AP-02",
+        "one_line_lesson": "两层深色之间，留一枚白三角。",
+        "image": "images/diagrams/AN-02_diagram.png",
+        "sha256": "41404f15d5a4499ab0a14e263352db99af708\u0034816fc9388dbf7b6aa6ffdba96b"
+      },
+      {
+        "card_id": "AN-03",
+        "title": "黑毛领羽绒 × 钴蓝围巾 × 黑宽裤",
+        "source_case": "V003-04",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L03",
+          "T02",
+          "T08",
+          "S07",
+          "V01",
+          "V05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "毛领短羽绒",
+            "fit": "毛领沿肩弧展开",
+            "closure": "closed"
+          },
+          {
+            "role": "top",
+            "desc": "黑罗纹打底",
+            "fit": "短绗缝收在腰头",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑色宽西裤",
+            "fit": "宽裤向下微放"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑厚底鞋",
+            "fit": "厚底托宽口"
+          },
+          {
+            "role": "accessory",
+            "desc": "钴蓝围巾",
+            "fit": "绕颈一圈"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 6,
+            "desc": "围巾折边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "墨黑",
+              "hex": "#222329",
+              "ratio": 0.4716
+            },
+            {
+              "name": "煤黑",
+              "hex": "#292B31",
+              "ratio": 0.45203
+            }
+          ],
+          "bridge": [
+            {
+              "name": "石墨",
+              "hex": "#34353A",
+              "ratio": 0.01627
+            }
+          ],
+          "accent": [
+            {
+              "name": "钴蓝",
+              "hex": "#2455B7",
+              "ratio": 0.0601
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "high",
+          "why_it_works": "钴蓝压住黑毛领一角，裤鞋延续黑底。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "毛领沿肩弧展开",
+          "A2_waist": "短绗缝收在腰头",
+          "A3_trouser": "宽裤向下微放",
+          "A4_shoe_hem": "厚底托宽口"
+        },
+        "texture_axes": [
+          "蓬松绗缝",
+          "毛绒长纤",
+          "密织垂裤"
+        ],
+        "counterfactual": [
+          "若加亮橙腰包，两处强彩争焦点（C3）。",
+          "若裤脚再放长一折，黑厚底鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "墨黑外层按肩点选宽，抱臂检查背量，短绗缝收在腰头。",
+          "slim_clean": "用蓬松绗缝保留肩角，宽裤向下微放。",
+          "retro_stocky": "选直身不紧绷的毛领短羽绒，坐下复查腰部余量，厚底托宽口。"
+        },
+        "anti_pattern_id": "AP-03",
+        "one_line_lesson": "把唯一的强彩留在下颌旁。",
+        "image": "images/diagrams/AN-03_diagram.png",
+        "sha256": "dc6475589f9a9b1532c78300a22ad387f58\u0034dc20650e57e4dda5a139d6f04be9"
+      },
+      {
+        "card_id": "AN-04",
+        "title": "酒红刷蜡 × 双立领 × 黑直筒牛仔",
+        "source_case": "V003-02",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "L07",
+          "T01",
+          "T06",
+          "S04",
+          "V06"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "刷蜡短立领夹克",
+            "fit": "平肩短壳立角",
+            "closure": "two_way"
+          },
+          {
+            "role": "top",
+            "desc": "暗红针织立领",
+            "fit": "下拉头上提露带头",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑直筒牛仔",
+            "fit": "黑牛仔收直侧弧"
+          },
+          {
+            "role": "shoes",
+            "desc": "尖头切尔西靴",
+            "fit": "尖靴延长裤线"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 2,
+            "desc": "双领错高"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "酒红",
+              "hex": "#59232D",
+              "ratio": 0.51898
+            },
+            {
+              "name": "黑牛仔",
+              "hex": "#24252B",
+              "ratio": 0.42654
+            }
+          ],
+          "bridge": [
+            {
+              "name": "莓酒",
+              "hex": "#873747",
+              "ratio": 0.05225
+            }
+          ],
+          "accent": [
+            {
+              "name": "赤茶",
+              "hex": "#AF5C4B",
+              "ratio": 0.00223
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "偏亮酒红从深红里探出，赤茶小襻接腰带。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "平肩短壳立角",
+          "A2_waist": "下拉头上提露带头",
+          "A3_trouser": "黑牛仔收直侧弧",
+          "A4_shoe_hem": "尖靴延长裤线"
+        },
+        "texture_axes": [
+          "蜡面窄光",
+          "立领细罗纹",
+          "黑牛仔硬斜纹"
+        ],
+        "counterfactual": [
+          "若双立领齐平相叠，领缘变成厚块（C1）。",
+          "若裤脚再放长一折，尖头切尔西靴的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "酒红外层按肩点选宽，抱臂检查背量，下拉头上提露带头。",
+          "slim_clean": "用蜡面窄光保留肩角，黑牛仔收直侧弧。",
+          "retro_stocky": "让刷蜡短立领夹克两侧门襟顺直下落，坐下复查腰部余量，尖靴延长裤线。"
+        },
+        "anti_pattern_id": "AP-02",
+        "one_line_lesson": "同色双领分高低，腰带只从底端透出来。",
+        "image": "images/diagrams/AN-04_diagram.png",
+        "sha256": "c941e5f13313f762ef35107400fb21b10f8f77c732c6ae3bf50792cc7e6b1aa8"
+      },
+      {
+        "card_id": "AN-05",
+        "title": "黑粗绞花 × 细条纹 × 灰绿双膝裤",
+        "source_case": "V002-09",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L04",
+          "L06",
+          "T07",
+          "V02",
+          "V03",
+          "S07"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "黑粗绞花毛衣",
+            "fit": "绞花留出肩宽",
+            "closure": "closed"
+          },
+          {
+            "role": "top",
+            "desc": "细条纹衬衫",
+            "fit": "条纹短摆只留一边",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "灰绿双膝工装裤",
+            "fit": "双膝片压平侧线"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑工装鞋",
+            "fit": "圆鞋头接工装裤"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "hem",
+            "amount_cm": 3,
+            "desc": "条纹短摆"
+          },
+          {
+            "point": "cuff",
+            "amount_cm": 2,
+            "desc": "卷出同色袖边"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "炭黑",
+              "hex": "#292B2C",
+              "ratio": 5078.4e-4
+            },
+            {
+              "name": "灰绿",
+              "hex": "#747966",
+              "ratio": 0.44147
+            }
+          ],
+          "bridge": [
+            {
+              "name": "蓝灰",
+              "hex": "#617587",
+              "ratio": 0.01377
+            }
+          ],
+          "accent": [
+            {
+              "name": "乳白",
+              "hex": "#E9E6DB",
+              "ratio": 0.03692
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "灰绿压低膝片对比，浅条纹在领与摆重复。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "绞花留出肩宽",
+          "A2_waist": "条纹短摆只留一边",
+          "A3_trouser": "双膝片压平侧线",
+          "A4_shoe_hem": "圆鞋头接工装裤"
+        },
+        "texture_axes": [
+          "粗绞花",
+          "细条平纹",
+          "硬帆布补片"
+        ],
+        "counterfactual": [
+          "若改束脚裤，膝片下方突然收窄（C4）。",
+          "若裤脚再放长一折，黑工装鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "炭黑外层按肩点选宽，抱臂检查背量，条纹短摆只留一边。",
+          "slim_clean": "用粗绞花保留肩角，双膝片压平侧线。",
+          "retro_stocky": "选直身不紧绷的黑粗绞花毛衣，坐下复查腰部余量，圆鞋头接工装裤。"
+        },
+        "anti_pattern_id": "AP-04",
+        "one_line_lesson": "绞花留在胸前，膝片只用缝线说话。",
+        "image": "images/diagrams/AN-05_diagram.png",
+        "sha256": "426e47a019d5e80485cbdce25eb09902a37e16ef8d65610c778e36f9d333c39e"
+      },
+      {
+        "card_id": "AN-06",
+        "title": "短宽羊毛外套 × 蓝棕格纹 × 白牛仔",
+        "source_case": "V002-13",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L01",
+          "L06",
+          "T07",
+          "T09",
+          "T10",
+          "V01"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "短宽羊毛翻领外套",
+            "fit": "短宽肩头有支撑",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "蓝棕格纹衬衫",
+            "fit": "格纹止于短摆",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "本白直筒牛仔",
+            "fit": "白牛仔直下不束脚"
+          },
+          {
+            "role": "shoes",
+            "desc": "棕皮鞋",
+            "fit": "棕鞋接暖格"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "cuff",
+            "amount_cm": 2,
+            "desc": "格纹袖边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "烟棕",
+              "hex": "#694E40",
+              "ratio": 0.41516
+            }
+          ],
+          "bridge": [
+            {
+              "name": "雾蓝",
+              "hex": "#748DA4",
+              "ratio": 0.11066
+            }
+          ],
+          "accent": [
+            {
+              "name": "燕麦",
+              "hex": "#DBCCB4",
+              "ratio": 0.02403
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "白牛仔",
+              "hex": "#EBE7DB",
+              "ratio": 0.45015
+            }
+          ],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "暖棕占外框，蓝格在胸和袖重复，浅格接白裤。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "短宽肩头有支撑",
+          "A2_waist": "格纹止于短摆",
+          "A3_trouser": "白牛仔直下不束脚",
+          "A4_shoe_hem": "棕鞋接暖格"
+        },
+        "texture_axes": [
+          "短绒羊毛",
+          "平织格纹",
+          "挺括斜纹"
+        ],
+        "counterfactual": [
+          "若格纹长摆盖过腰头，横线压到白裤上（C2）。",
+          "若裤脚再放长一折，棕皮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "烟棕外层按肩点选宽，抱臂检查背量，格纹止于短摆。",
+          "slim_clean": "用短绒羊毛保留肩角，白牛仔直下不束脚。",
+          "retro_stocky": "让短宽羊毛翻领外套两侧门襟顺直下落，坐下复查腰部余量，棕鞋接暖格。"
+        },
+        "anti_pattern_id": "AP-01",
+        "one_line_lesson": "从格子里挑一条棕线，把外套和鞋缝在一起。",
+        "image": "images/diagrams/AN-06_diagram.png",
+        "sha256": "f963616f5f6d004b6d41497202c453f2d01f66287b717755423600867bd63692"
+      },
+      {
+        "card_id": "AN-07",
+        "title": "黑短夹克 × 米白开领扎腰 × 垂感黑裤",
+        "source_case": "V005-03",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "L04",
+          "L05",
+          "T02",
+          "T08",
+          "V02",
+          "S05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "黑挺括短夹克",
+            "fit": "正肩方角",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "米白开领针织",
+            "fit": "银扣钉住米白下沿",
+            "closure": "v_open"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑色垂感直筒裤",
+            "fit": "裤褶顺重力垂落"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑皮鞋",
+            "fit": "皮鞋薄光收尾"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "v_placket",
+            "amount_cm": 12,
+            "desc": "开领深度"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "漆黑",
+              "hex": "#202227",
+              "ratio": 0.38104
+            },
+            {
+              "name": "墨黑",
+              "hex": "#34343A",
+              "ratio": 0.4532
+            }
+          ],
+          "bridge": [
+            {
+              "name": "米白",
+              "hex": "#E9E0CB",
+              "ratio": 0.163
+            }
+          ],
+          "accent": [
+            {
+              "name": "银灰",
+              "hex": "#BCC1C2",
+              "ratio": 0.00276
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "high",
+          "why_it_works": "米白竖面切开黑框，银扣只作终止标记。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "正肩方角",
+          "A2_waist": "银扣钉住米白下沿",
+          "A3_trouser": "裤褶顺重力垂落",
+          "A4_shoe_hem": "皮鞋薄光收尾"
+        },
+        "texture_axes": [
+          "致密短壳",
+          "细软针织",
+          "哑面垂料"
+        ],
+        "counterfactual": [
+          "若米白摆盖住银扣，腰位下移（C2）。",
+          "若裤脚再放长一折，黑皮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "漆黑外层按肩点选宽，抱臂检查背量，银扣钉住米白下沿。",
+          "slim_clean": "用致密短壳保留肩角，裤褶顺重力垂落。",
+          "retro_stocky": "让黑挺括短夹克两侧门襟顺直下落，坐下复查腰部余量，皮鞋薄光收尾。"
+        },
+        "anti_pattern_id": "AP-01",
+        "one_line_lesson": "米白到银扣为止，再往下留给黑裤。",
+        "image": "images/diagrams/AN-07_diagram.png",
+        "sha256": "3e617499ae29b9f525095312f67c356ab2da811bbf0a136b568b38be06758f23"
+      },
+      {
+        "card_id": "AN-08",
+        "title": "树莓红硬壳 × 黑 T × 本白直筒牛仔",
+        "source_case": "V001-27",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "L05",
+          "T04",
+          "T08",
+          "V01",
+          "V05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "树莓红连帽硬壳",
+            "fit": "插肩沿袖山立起",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "黑圆领 T",
+            "fit": "黑内搭止于腰带",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "本白直筒牛仔",
+            "fit": "素白直筒无破洞"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑低帮鞋",
+            "fit": "黑低帮接内搭"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "placket",
+            "amount_cm": 12,
+            "desc": "门襟净宽"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "树莓",
+              "hex": "#A52645",
+              "ratio": 0.42685
+            }
+          ],
+          "bridge": [
+            {
+              "name": "炭黑",
+              "hex": "#22232A",
+              "ratio": 0.13086
+            }
+          ],
+          "accent": [
+            {
+              "name": "深红",
+              "hex": "#731835",
+              "ratio": 0.00192
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "本白",
+              "hex": "#EDE9DF",
+              "ratio": 0.44037
+            }
+          ],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "强彩配浅裤的变体用黑色中心接鞋，压住白裤的亮度。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "插肩沿袖山立起",
+          "A2_waist": "黑内搭止于腰带",
+          "A3_trouser": "素白直筒无破洞",
+          "A4_shoe_hem": "黑低帮接内搭"
+        },
+        "texture_axes": [
+          "防风壳脆折",
+          "哑面棉",
+          "重磅牛仔"
+        ],
+        "counterfactual": [
+          "若加亮绿腰包，冷暖两块相互抢眼（C3）。",
+          "若裤脚再放长一折，黑低帮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "树莓外层按肩点选宽，抱臂检查背量，黑内搭止于腰带。",
+          "slim_clean": "用防风壳脆折保留肩角，素白直筒无破洞。",
+          "retro_stocky": "让树莓红连帽硬壳两侧门襟顺直下落，坐下复查腰部余量，黑低帮接内搭。"
+        },
+        "anti_pattern_id": "AP-03",
+        "one_line_lesson": "红壳已经够亮，白裤只留干净一整面。",
+        "image": "images/diagrams/AN-08_diagram.png",
+        "sha256": "2a8f35ee57ab2ab2fce39529fc60eb050eee1368351e6bb8acfbbe9933ed43e1"
+      },
+      {
+        "card_id": "AN-09",
+        "title": "雾蓝箱型落肩 × 白衬衫 × 石灰直筒",
+        "source_case": "V001-21",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "T05",
+          "T10",
+          "V02",
+          "V04",
+          "L04"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "落肩硬挺短箱型夹克",
+            "fit": "硬挺落肩约三厘米",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "灰白拼领衬衫",
+            "fit": "箱型短摆齐腰",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "石灰直筒裤",
+            "fit": "裤侧只留一条直线"
+          },
+          {
+            "role": "shoes",
+            "desc": "浅灰胶底鞋",
+            "fit": "胶底略露边"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "cuff",
+            "amount_cm": 2,
+            "desc": "白袖边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "雾蓝",
+              "hex": "#829EAD",
+              "ratio": 0.4203
+            }
+          ],
+          "bridge": [
+            {
+              "name": "珍珠灰",
+              "hex": "#D4D6D2",
+              "ratio": 0.12047
+            }
+          ],
+          "accent": [
+            {
+              "name": "柔白",
+              "hex": "#F6F3E8",
+              "ratio": 0.02625
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "石灰",
+              "hex": "#9D9F99",
+              "ratio": 0.43298
+            }
+          ],
+          "temperature": "neutral",
+          "face_contrast": "low",
+          "why_it_works": "白领缓冲浅蓝外框，裤灰回到胸前。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "硬挺落肩约三厘米",
+          "A2_waist": "箱型短摆齐腰",
+          "A3_trouser": "裤侧只留一条直线",
+          "A4_shoe_hem": "胶底略露边"
+        },
+        "texture_axes": [
+          "挺棉斜纹",
+          "细纱府绸",
+          "哑灰胶底"
+        ],
+        "counterfactual": [
+          "若下接紧口裤，箱型上衣失去承托（C4）。",
+          "若裤脚再放长一折，浅灰胶底鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "雾蓝外层按肩点选宽，抱臂检查背量，箱型短摆齐腰。",
+          "slim_clean": "用挺棉斜纹保留肩角，裤侧只留一条直线。",
+          "retro_stocky": "让落肩硬挺短箱型夹克两侧门襟顺直下落，坐下复查腰部余量，胶底略露边。"
+        },
+        "anti_pattern_id": "AP-05",
+        "one_line_lesson": "把宽度留在肩角，别让衣长一起往下跑。",
+        "image": "images/diagrams/AN-09_diagram.png",
+        "sha256": "596f4f074a327eba7f760ef12924fc922864dc60f820c1b11dd4dfc6da40f882"
+      },
+      {
+        "card_id": "AN-10",
+        "title": "烟草工装敞襟 × 深色亨利领 × 靛蓝直筒",
+        "source_case": "V002-05",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L05",
+          "V04",
+          "V01",
+          "T09",
+          "S05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "直身烟草工装外套",
+            "fit": "直身肩袖留量",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "深褐亨利领",
+            "fit": "敞襟跨过自然腰",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "靛蓝直筒牛仔",
+            "fit": "靛蓝从臀线直落"
+          },
+          {
+            "role": "shoes",
+            "desc": "棕工装靴",
+            "fit": "棕靴接裤宽"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "placket",
+            "amount_cm": 14,
+            "desc": "门襟净宽"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "烟草",
+              "hex": "#81573D",
+              "ratio": 0.42513
+            },
+            {
+              "name": "靛蓝",
+              "hex": "#344354",
+              "ratio": 0.42671
+            }
+          ],
+          "bridge": [
+            {
+              "name": "褐灰",
+              "hex": "#453D38",
+              "ratio": 0.14589
+            }
+          ],
+          "accent": [
+            {
+              "name": "骨白",
+              "hex": "#E2D4BB",
+              "ratio": 0.00227
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "领缘骨白缓冲棕蓝，暖靴接上装。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "直身肩袖留量",
+          "A2_waist": "敞襟跨过自然腰",
+          "A3_trouser": "靛蓝从臀线直落",
+          "A4_shoe_hem": "棕靴接裤宽"
+        },
+        "texture_axes": [
+          "磨洗帆布",
+          "亨利罗纹",
+          "粗斜纹牛仔"
+        ],
+        "counterfactual": [
+          "若内摆拖过裤头，敞襟也找不到腰（C2）。",
+          "若裤脚再放长一折，棕工装靴的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "烟草外层按肩点选宽，抱臂检查背量，敞襟跨过自然腰。",
+          "slim_clean": "用磨洗帆布保留肩角，靛蓝从臀线直落。",
+          "retro_stocky": "让直身烟草工装外套两侧门襟顺直下落，坐下复查腰部余量，棕靴接裤宽。"
+        },
+        "anti_pattern_id": "AP-06",
+        "one_line_lesson": "两道直门襟一路向下，腰部不再加横杠。",
+        "image": "images/diagrams/AN-10_diagram.png",
+        "sha256": "391324308da04661213b51816e9be78f7120428e113ba58a2456e1cdde1512da"
+      },
+      {
+        "card_id": "AN-11",
+        "title": "正肩短皮衣 × 黑衬衫 × 微优雅西裤",
+        "source_case": "V004-01",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "S01",
+          "S02",
+          "V03",
+          "V06",
+          "V07",
+          "T06"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "正肩短皮衣",
+            "fit": "正肩高光收窄",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "黑衬衫红袖里",
+            "fit": "衬衫齐腰收净",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑直线西裤",
+            "fit": "西裤侧缝削平外弧"
+          },
+          {
+            "role": "shoes",
+            "desc": "窄长皮鞋",
+            "fit": "窄头皮鞋接中缝"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "cuff",
+            "amount_cm": 1,
+            "desc": "红袖里"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "皮黑",
+              "hex": "#1F2024",
+              "ratio": 0.39601
+            },
+            {
+              "name": "墨灰",
+              "hex": "#323338",
+              "ratio": 0.4435
+            }
+          ],
+          "bridge": [
+            {
+              "name": "炭灰",
+              "hex": "#3A3A41",
+              "ratio": 0.15306
+            }
+          ],
+          "accent": [
+            {
+              "name": "枣红",
+              "hex": "#833C42",
+              "ratio": 0.00743
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "high",
+          "why_it_works": "黑灰由光到哑，暗红仅从两只袖口透出。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "正肩高光收窄",
+          "A2_waist": "衬衫齐腰收净",
+          "A3_trouser": "西裤侧缝削平外弧",
+          "A4_shoe_hem": "窄头皮鞋接中缝"
+        },
+        "texture_axes": [
+          "皮革窄亮带",
+          "平纹细衬衫",
+          "吸光垂裤"
+        ],
+        "counterfactual": [
+          "若指定正装却配白底跑鞋，鞋履偏休闲（C5）。",
+          "若裤脚再放长一折，窄长皮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "皮黑外层按肩点选宽，抱臂检查背量，衬衫齐腰收净。",
+          "slim_clean": "用皮革窄亮带保留肩角，西裤侧缝削平外弧。",
+          "retro_stocky": "让正肩短皮衣两侧门襟顺直下落，坐下复查腰部余量，窄头皮鞋接中缝。"
+        },
+        "anti_pattern_id": "AP-07",
+        "one_line_lesson": "皮面亮一线，衬衫和西裤各退一档。",
+        "image": "images/diagrams/AN-11_diagram.png",
+        "sha256": "6b5cabab64866f1ee1de31b45bdb9d13f98868050502bb3f64397c611d0064b2"
+      },
+      {
+        "card_id": "AN-12",
+        "title": "羊羔绒牛仔 × 深格纹 × 水洗直筒",
+        "source_case": "V004-02",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L06",
+          "S01",
+          "S03",
+          "V01",
+          "V06",
+          "T07"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "羊羔绒翻领牛仔夹克",
+            "fit": "绒领沿肩摊平",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "深棕格纹衬衫",
+            "fit": "格摆只探出一小截",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "水洗宽直筒牛仔",
+            "fit": "宽口保留水洗线"
+          },
+          {
+            "role": "shoes",
+            "desc": "旧感黄靴",
+            "fit": "黄靴厚边接地"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "hem",
+            "amount_cm": 3,
+            "desc": "格纹短摆"
+          },
+          {
+            "point": "cuff",
+            "amount_cm": 2,
+            "desc": "卷出同色袖边"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "旧靛",
+              "hex": "#526981",
+              "ratio": 0.39386
+            },
+            {
+              "name": "水洗蓝",
+              "hex": "#758699",
+              "ratio": 0.44839
+            }
+          ],
+          "bridge": [
+            {
+              "name": "棕格",
+              "hex": "#694437",
+              "ratio": 0.09865
+            }
+          ],
+          "accent": [
+            {
+              "name": "羊羔白",
+              "hex": "#E8DCC4",
+              "ratio": 0.0591
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "棕格重复靴面暖色，浅羊羔绒把视线拉回上方。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "绒领沿肩摊平",
+          "A2_waist": "格摆只探出一小截",
+          "A3_trouser": "宽口保留水洗线",
+          "A4_shoe_hem": "黄靴厚边接地"
+        },
+        "texture_axes": [
+          "长绒领",
+          "细格布",
+          "褪色硬牛仔"
+        ],
+        "counterfactual": [
+          "若用强紫替代暖棕格，黄靴失去色彩连接（C3）。",
+          "若裤脚再放长一折，旧感黄靴的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "旧靛外层按肩点选宽，抱臂检查背量，格摆只探出一小截。",
+          "slim_clean": "用长绒领保留肩角，宽口保留水洗线。",
+          "retro_stocky": "让羊羔绒翻领牛仔夹克两侧门襟顺直下落，坐下复查腰部余量，黄靴厚边接地。"
+        },
+        "anti_pattern_id": "AP-08",
+        "one_line_lesson": "毛领和水洗裤之间，让一小截棕格露面。",
+        "image": "images/diagrams/AN-12_diagram.png",
+        "sha256": "b925b800a6fde240ad94c7c346b22d34f9904cf179440b7d362c21fa7b25bd11"
+      },
+      {
+        "card_id": "AN-13",
+        "title": "浅沙麂皮 × 黑高领 × 深咖长裤",
+        "source_case": "V005-05",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "T03",
+          "L03",
+          "V04",
+          "T09"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "浅沙麂皮短外套",
+            "fit": "平肩短绒外框",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "黑细针高领",
+            "fit": "窄黑中线落到腰",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "深咖直筒裤",
+            "fit": "深裤压住浅面"
+          },
+          {
+            "role": "shoes",
+            "desc": "深棕德比",
+            "fit": "棕色圆头稳底"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 5,
+            "desc": "黑领高度"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "沙杏",
+              "hex": "#C7AA8\u0034",
+              "ratio": 0.38723
+            },
+            {
+              "name": "深咖",
+              "hex": "#524038",
+              "ratio": 0.44969
+            }
+          ],
+          "bridge": [
+            {
+              "name": "玄黑",
+              "hex": "#24242A",
+              "ratio": 0.14712
+            }
+          ],
+          "accent": [
+            {
+              "name": "焦糖",
+              "hex": "#966444",
+              "ratio": 0.01596
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "近脸深色中心切开浅面，焦糖与深咖沿纵向呼应。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "平肩短绒外框",
+          "A2_waist": "窄黑中线落到腰",
+          "A3_trouser": "深裤压住浅面",
+          "A4_shoe_hem": "棕色圆头稳底"
+        },
+        "texture_axes": [
+          "麂皮细毛",
+          "密针罗纹",
+          "哑面长裤"
+        ],
+        "counterfactual": [
+          "若高领延伸到裤头外，深色中线越过腰位（C2）。",
+          "若裤脚再放长一折，深棕德比的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "沙杏外层按肩点选宽，抱臂检查背量，窄黑中线落到腰。",
+          "slim_clean": "用麂皮细毛保留肩角，深裤压住浅面。",
+          "retro_stocky": "让浅沙麂皮短外套两侧门襟顺直下落，坐下复查腰部余量，棕色圆头稳底。"
+        },
+        "anti_pattern_id": "AP-06",
+        "one_line_lesson": "沙色留两边，只让黑高领走中间。",
+        "image": "images/diagrams/AN-13_diagram.png",
+        "sha256": "7944c045278801a49adde3f571d0814d34e471e39014a530ca9be3af00f155e5"
+      },
+      {
+        "card_id": "AN-14",
+        "title": "橄榄蓬松马甲 × 灰针织 × 黑直筒",
+        "source_case": "V001-18",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L02",
+          "V01",
+          "V02",
+          "T02",
+          "V05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "蓬松绗缝马甲",
+            "fit": "马甲外的袖量撑稳",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "灰色针织衫",
+            "fit": "绗缝在裤头收住",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑直筒卫裤",
+            "fit": "卫裤直口不束踝"
+          },
+          {
+            "role": "shoes",
+            "desc": "灰黑运动鞋",
+            "fit": "跑鞋中底承宽"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 1,
+            "desc": "灰领边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "橄榄",
+              "hex": "#596047",
+              "ratio": 0.3103
+            },
+            {
+              "name": "黑灰",
+              "hex": "#343738",
+              "ratio": 0.4373
+            }
+          ],
+          "bridge": [
+            {
+              "name": "灰针织",
+              "hex": "#9E9D96",
+              "ratio": 0.25015
+            }
+          ],
+          "accent": [
+            {
+              "name": "淡灰",
+              "hex": "#DEDCD5",
+              "ratio": 0.00225
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "low",
+          "why_it_works": "灰袖接鞋，浅灰领边把橄榄绿和中灰分开。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "马甲外的袖量撑稳",
+          "A2_waist": "绗缝在裤头收住",
+          "A3_trouser": "卫裤直口不束踝",
+          "A4_shoe_hem": "跑鞋中底承宽"
+        },
+        "texture_axes": [
+          "绗缝厚壳",
+          "针织粗袖",
+          "柔垂卫裤"
+        ],
+        "counterfactual": [
+          "若改束脚卫裤，蓬松上衣的量感无处着落（C4）。",
+          "若裤脚再放长一折，灰黑运动鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "橄榄外层按肩点选宽，抱臂检查背量，绗缝在裤头收住。",
+          "slim_clean": "用绗缝厚壳保留肩角，卫裤直口不束踝。",
+          "retro_stocky": "让蓬松绗缝马甲两侧门襟顺直下落，坐下复查腰部余量，跑鞋中底承宽。"
+        },
+        "anti_pattern_id": "AP-04",
+        "one_line_lesson": "马甲没有袖子，轮廓就由针织袖来撑。",
+        "image": "images/diagrams/AN-14_diagram.png",
+        "sha256": "f24adacf448b5a58f069b79fc31503581c78cba434463e85f099433abda1f97e"
+      },
+      {
+        "card_id": "AN-15",
+        "title": "黑小立领棉服 × 灰帽兜 × 棕色长带",
+        "source_case": "V003-03",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "S06",
+          "S07",
+          "L03",
+          "T08",
+          "S05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "黑小立领棉服",
+            "fit": "帽兜贴在肩后",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "灰色连帽薄衫",
+            "fit": "长带从单一腰线垂下",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "深灰直筒长裤",
+            "fit": "裤中线与带尾同向"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑圆头皮鞋",
+            "fit": "圆头鞋延续暗底"
+          },
+          {
+            "role": "accessory",
+            "desc": "棕色长腰带",
+            "fit": "单侧垂落"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "placket",
+            "amount_cm": 10,
+            "desc": "门襟净宽"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "炭黑",
+              "hex": "#2B2D34",
+              "ratio": 0.39221
+            },
+            {
+              "name": "煤灰",
+              "hex": "#393A40",
+              "ratio": 0.42077
+            }
+          ],
+          "bridge": [
+            {
+              "name": "岩灰",
+              "hex": "#656970",
+              "ratio": 0.17266
+            }
+          ],
+          "accent": [
+            {
+              "name": "栗棕",
+              "hex": "#98603C",
+              "ratio": 0.01436
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "黑灰铺底，棕带独占暖色，鞋包留黑。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "帽兜贴在肩后",
+          "A2_waist": "长带从单一腰线垂下",
+          "A3_trouser": "裤中线与带尾同向",
+          "A4_shoe_hem": "圆头鞋延续暗底"
+        },
+        "texture_axes": [
+          "棉服哑面",
+          "卫衣软褶",
+          "微光皮带"
+        ],
+        "counterfactual": [
+          "若再添亮蓝腰包，棕带与腰包抢焦点（C3）。",
+          "若裤脚再放长一折，黑圆头皮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "炭黑外层按肩点选宽，抱臂检查背量，长带从单一腰线垂下。",
+          "slim_clean": "用棉服哑面保留肩角，裤中线与带尾同向。",
+          "retro_stocky": "让黑小立领棉服两侧门襟顺直下落，坐下复查腰部余量，圆头鞋延续暗底。"
+        },
+        "anti_pattern_id": "AP-03",
+        "one_line_lesson": "帽兜修饰领后，棕带只垂一条线。",
+        "image": "images/diagrams/AN-15_diagram.png",
+        "sha256": "46205044e44c7b3cee408fe64183e927988b8bc7856b5d52ff615a3a178e0244"
+      },
+      {
+        "card_id": "AN-16",
+        "title": "黑短皮衣 × 黑短 T × 浅蓝直筒牛仔",
+        "source_case": "V002-04",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "positive",
+        "archetypes": [
+          "broad_athletic"
+        ],
+        "rule_ids": [
+          "S01",
+          "V07",
+          "L01",
+          "V05",
+          "T10",
+          "V06"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "合身正肩短皮衣",
+            "fit": "窄直肩线有余量",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "黑短 T 蓝色领边",
+            "fit": "短 T 不越皮带",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "浅蓝复古牛仔",
+            "fit": "浅牛仔减小裤侧弧"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑皮鞋",
+            "fit": "黑鞋收住浅蓝"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 1,
+            "desc": "领边宽度"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "乌黑",
+              "hex": "#202126",
+              "ratio": 0.4128
+            }
+          ],
+          "bridge": [
+            {
+              "name": "炭灰",
+              "hex": "#363740",
+              "ratio": 138.45e-3
+            }
+          ],
+          "accent": [
+            {
+              "name": "浅蓝",
+              "hex": "#A2B7C7",
+              "ratio": 0.00243
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "水洗蓝",
+              "hex": "#8\u003499AF",
+              "ratio": 0.44632
+            }
+          ],
+          "temperature": "neutral",
+          "face_contrast": "high",
+          "why_it_works": "水洗蓝在领口出现一次，黑皮鞋接外套。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "窄直肩线有余量",
+          "A2_waist": "短 T 不越皮带",
+          "A3_trouser": "浅牛仔减小裤侧弧",
+          "A4_shoe_hem": "黑鞋收住浅蓝"
+        },
+        "texture_axes": [
+          "微光皮壳",
+          "哑光棉 T",
+          "磨洗斜纹"
+        ],
+        "counterfactual": [
+          "若牛仔裤在膝下外鼓，短皮衣的直线被截断（C4）。",
+          "若裤脚再放长一折，黑皮鞋的鞋头会被裤口挡住。"
+        ],
+        "transfer": {
+          "broad_athletic": "乌黑外层按肩点选宽，抱臂检查背量，短 T 不越皮带。",
+          "slim_clean": "用微光皮壳保留肩角，浅牛仔减小裤侧弧。",
+          "retro_stocky": "让合身正肩短皮衣两侧门襟顺直下落，坐下复查腰部余量，黑鞋收住浅蓝。"
+        },
+        "anti_pattern_id": "AP-05",
+        "one_line_lesson": "皮衣已经收直，牛仔侧缝别突然拐弯。",
+        "image": "images/diagrams/AN-16_diagram.png",
+        "sha256": "24f7471e5fd7afd7db772e746c61ad44d33854aef9aa66288e37191e753e6025"
+      }
+    ],
+    "anti_patterns": [
+      {
+        "card_id": "AP-01",
+        "title": "条纹越过腰带",
+        "source_case": "V005-02",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-01",
+        "fatal_code": "C2",
+        "seen": "前摆盖住扣头，亮横线把裤头切低",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "L04"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "正肩明线短夹克",
+            "fit": "正肩明线勾住袖山",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "棕蓝条纹针织 Polo",
+            "fit": "长摆放在裤腰外",
+            "closure": "v_open"
+          },
+          {
+            "role": "bottom",
+            "desc": "高腰重磅直筒白裤",
+            "fit": "白裤自高腰直落"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑色德比",
+            "fit": "德比宽底压稳浅裤"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 3.5,
+            "desc": "外翻冰蓝领"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 10,
+            "desc": "长摆遮挡腰位"
+          },
+          {
+            "point": "v_placket",
+            "amount_cm": 12,
+            "desc": "V 口开至胸骨中段"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "深藏青",
+              "hex": "#1C293E",
+              "ratio": 0.39995
+            }
+          ],
+          "bridge": [
+            {
+              "name": "蓝棕条纹",
+              "hex": "#68859D",
+              "ratio": 0.11756
+            }
+          ],
+          "accent": [
+            {
+              "name": "冰川蓝",
+              "hex": "#ACD5EB",
+              "ratio": 0.07829
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "本白",
+              "hex": "#EEEAE0",
+              "ratio": 0.4042
+            }
+          ],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "反例诊断：前摆盖住扣头，亮横线把裤头切低。只把条纹 Polo 全扎进裤腰。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "正肩明线勾住袖山",
+          "A2_waist": "前摆盖住扣头，亮横线把裤头切低",
+          "A3_trouser": "白裤自高腰直落",
+          "A4_shoe_hem": "德比宽底压稳浅裤"
+        },
+        "texture_axes": [
+          "明线挺棉",
+          "细针横纹",
+          "微光编织带"
+        ],
+        "counterfactual": [
+          "只把条纹 Polo 全扎进裤腰，复查条纹全扎到银扣上方。"
+        ],
+        "transfer": {
+          "broad_athletic": "只把条纹 Polo 全扎进裤腰，抱臂复查肩背。",
+          "slim_clean": "只把条纹 Polo 全扎进裤腰，垂手复查肩角。",
+          "retro_stocky": "只把条纹 Polo 全扎进裤腰，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-01",
+        "one_line_lesson": "只把条纹 Polo 全扎进裤腰",
+        "image": "images/diagrams/AP-01_diagram.png",
+        "sha256": "2083bb37cf6cdc78d9857733b510c523f460f83c518\u0034d4988\u00349be2e0ad440dee"
+      },
+      {
+        "card_id": "AP-02",
+        "title": "黑领埋进深蓝",
+        "source_case": "V005-01",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-02",
+        "fatal_code": "C1",
+        "seen": "深色圆领与拉链内沿相融，白三角消失",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "broad_athletic",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L03",
+          "T02",
+          "T06"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "哑光磨砂短夹克",
+            "fit": "肩点收准留背量",
+            "closure": "open"
+          },
+          {
+            "role": "mid_layer",
+            "desc": "深藏青薄拉链开衫",
+            "fit": "拉链止于腰头",
+            "closure": "half_zip"
+          },
+          {
+            "role": "top",
+            "desc": "黑圆领 T",
+            "fit": "拉链止于腰头",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "砂色直筒裤",
+            "fit": "砂裤前褶向下展开"
+          },
+          {
+            "role": "shoes",
+            "desc": "咖啡皮鞋",
+            "fit": "咖啡圆头接裤线"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 1.5,
+            "desc": "黑领边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "深棕",
+              "hex": "#50372D",
+              "ratio": 0.39728
+            }
+          ],
+          "bridge": [
+            {
+              "name": "藏青",
+              "hex": "#243552",
+              "ratio": 0.13998
+            }
+          ],
+          "accent": [
+            {
+              "name": "黑",
+              "hex": "#202839",
+              "ratio": 0.01255
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "浅砂",
+              "hex": "#C9BBA3",
+              "ratio": 0.45019
+            }
+          ],
+          "temperature": "bridged",
+          "face_contrast": "high",
+          "why_it_works": "反例诊断：深色圆领与拉链内沿相融，白三角消失。只把深色打底换回白圆领。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "深色圆领与拉链内沿相融，白三角消失",
+          "A2_waist": "拉链止于腰头",
+          "A3_trouser": "砂裤前褶向下展开",
+          "A4_shoe_hem": "咖啡圆头接裤线"
+        },
+        "texture_axes": [
+          "细绒哑面",
+          "平滑细针",
+          "软棉罗纹"
+        ],
+        "counterfactual": [
+          "只把深色打底换回白圆领，复查肩点收准留背量。"
+        ],
+        "transfer": {
+          "broad_athletic": "只把深色打底换回白圆领，抱臂复查肩背。",
+          "slim_clean": "只把深色打底换回白圆领，垂手复查肩角。",
+          "retro_stocky": "只把深色打底换回白圆领，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-02",
+        "one_line_lesson": "只把深色打底换回白圆领",
+        "image": "images/diagrams/AP-02_diagram.png",
+        "sha256": "b21122d557a938872f03ccf943ed76eb9f8b40528135718371c5b40f3535369e"
+      },
+      {
+        "card_id": "AP-03",
+        "title": "蓝围巾撞橙腰包",
+        "source_case": "V003-04",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-03",
+        "fatal_code": "C3",
+        "seen": "两块强彩隔着黑底争夺第一落点",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "broad_athletic",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "T08",
+          "T09"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "毛领短羽绒",
+            "fit": "毛领沿肩弧展开",
+            "closure": "closed"
+          },
+          {
+            "role": "top",
+            "desc": "黑罗纹打底",
+            "fit": "短绗缝收在腰头",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑色宽西裤",
+            "fit": "宽裤向下微放"
+          },
+          {
+            "role": "shoes",
+            "desc": "黑厚底鞋",
+            "fit": "厚底托宽口"
+          },
+          {
+            "role": "accessory",
+            "desc": "钴蓝围巾",
+            "fit": "绕颈一圈"
+          },
+          {
+            "role": "accessory",
+            "desc": "强橙腰包",
+            "fit": "横跨前腰"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 6,
+            "desc": "围巾折边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "墨黑",
+              "hex": "#222329",
+              "ratio": 0.43915
+            },
+            {
+              "name": "煤黑",
+              "hex": "#292B31",
+              "ratio": 0.44258
+            }
+          ],
+          "bridge": [
+            {
+              "name": "石墨",
+              "hex": "#34353A",
+              "ratio": 0.01356
+            }
+          ],
+          "accent": [
+            {
+              "name": "钴蓝",
+              "hex": "#2455B7",
+              "ratio": 0.0601
+            },
+            {
+              "name": "橙",
+              "hex": "#E56021",
+              "ratio": 0.04461
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "high",
+          "why_it_works": "反例诊断：两块强彩隔着黑底争夺第一落点。只摘掉橙色腰包。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "毛领沿肩弧展开",
+          "A2_waist": "两块强彩隔着黑底争夺第一落点",
+          "A3_trouser": "宽裤向下微放",
+          "A4_shoe_hem": "厚底托宽口"
+        },
+        "texture_axes": [
+          "蓬松绗缝",
+          "毛绒长纤",
+          "密织垂裤"
+        ],
+        "counterfactual": [
+          "只摘掉橙色腰包，复查短绗缝收在腰头。"
+        ],
+        "transfer": {
+          "broad_athletic": "只摘掉橙色腰包，抱臂复查肩背。",
+          "slim_clean": "只摘掉橙色腰包，垂手复查肩角。",
+          "retro_stocky": "只摘掉橙色腰包，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-03",
+        "one_line_lesson": "只摘掉橙色腰包",
+        "image": "images/diagrams/AP-03_diagram.png",
+        "sha256": "172ccb4a91ee767159a7b516bf1804b8fe3d158b4e2e5c92a633bbc2517c2615"
+      },
+      {
+        "card_id": "AP-04",
+        "title": "马甲下接束脚裤",
+        "source_case": "V001-18",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-14",
+        "fatal_code": "C4",
+        "seen": "上半身蓬松，裤腿从膝下突然缩细",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "V01",
+          "V05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "蓬松绗缝马甲",
+            "fit": "马甲外的袖量撑稳",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "灰色针织衫",
+            "fit": "绗缝在裤头收住",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "束脚卫裤",
+            "fit": "上半身蓬松，裤腿从膝下突然缩细"
+          },
+          {
+            "role": "shoes",
+            "desc": "灰黑运动鞋",
+            "fit": "跑鞋中底承宽"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "collar",
+            "amount_cm": 1,
+            "desc": "灰领边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "橄榄",
+              "hex": "#596047",
+              "ratio": 0.34263
+            },
+            {
+              "name": "黑灰",
+              "hex": "#343738",
+              "ratio": 0.37869
+            }
+          ],
+          "bridge": [
+            {
+              "name": "灰针织",
+              "hex": "#9E9D96",
+              "ratio": 0.2762
+            }
+          ],
+          "accent": [
+            {
+              "name": "淡灰",
+              "hex": "#DEDCD5",
+              "ratio": 0.00248
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "low",
+          "why_it_works": "反例诊断：上半身蓬松，裤腿从膝下突然缩细。只换直口卫裤。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "马甲外的袖量撑稳",
+          "A2_waist": "绗缝在裤头收住",
+          "A3_trouser": "上半身蓬松，裤腿从膝下突然缩细",
+          "A4_shoe_hem": "跑鞋中底承宽"
+        },
+        "texture_axes": [
+          "绗缝厚壳",
+          "针织粗袖",
+          "柔垂卫裤"
+        ],
+        "counterfactual": [
+          "只换直口卫裤，复查卫裤直口不束踝。"
+        ],
+        "transfer": {
+          "broad_athletic": "只换直口卫裤，抱臂复查肩背。",
+          "slim_clean": "只换直口卫裤，垂手复查肩角。",
+          "retro_stocky": "只换直口卫裤，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-04",
+        "one_line_lesson": "只换直口卫裤",
+        "image": "images/diagrams/AP-04_diagram.png",
+        "sha256": "306448ed34667a09c5073039e52317bae590e00280788\u003419d00aaa3dfa0d44ef"
+      },
+      {
+        "card_id": "AP-05",
+        "title": "箱型下的裤脚吞鞋",
+        "source_case": "V001-21",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-09",
+        "fatal_code": "C4",
+        "seen": "长裤在鞋面堆起两折，鞋头只剩窄边",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "V05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "落肩硬挺短箱型夹克",
+            "fit": "硬挺落肩约三厘米",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "灰白拼领衬衫",
+            "fit": "箱型短摆齐腰",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "过长石灰裤",
+            "fit": "长裤在鞋面堆起两折，鞋头只剩窄边"
+          },
+          {
+            "role": "shoes",
+            "desc": "浅灰胶底鞋",
+            "fit": "胶底略露边"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "cuff",
+            "amount_cm": 2,
+            "desc": "白袖边"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "雾蓝",
+              "hex": "#829EAD",
+              "ratio": 0.40531
+            }
+          ],
+          "bridge": [
+            {
+              "name": "珍珠灰",
+              "hex": "#D4D6D2",
+              "ratio": 0.11617
+            }
+          ],
+          "accent": [
+            {
+              "name": "柔白",
+              "hex": "#F6F3E8",
+              "ratio": 0.02531
+            }
+          ],
+          "bottom_light": [
+            {
+              "name": "石灰",
+              "hex": "#9D9F99",
+              "ratio": 0.45321
+            }
+          ],
+          "temperature": "neutral",
+          "face_contrast": "low",
+          "why_it_works": "反例诊断：长裤在鞋面堆起两折，鞋头只剩窄边。只夹短裤脚至一道折以内。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "硬挺落肩约三厘米",
+          "A2_waist": "箱型短摆齐腰",
+          "A3_trouser": "裤侧只留一条直线",
+          "A4_shoe_hem": "长裤在鞋面堆起两折，鞋头只剩窄边"
+        },
+        "texture_axes": [
+          "挺棉斜纹",
+          "细纱府绸",
+          "哑灰胶底"
+        ],
+        "counterfactual": [
+          "只夹短裤脚至一道折以内，复查胶底略露边。"
+        ],
+        "transfer": {
+          "broad_athletic": "只夹短裤脚至一道折以内，抱臂复查肩背。",
+          "slim_clean": "只夹短裤脚至一道折以内，垂手复查肩角。",
+          "retro_stocky": "只夹短裤脚至一道折以内，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-05",
+        "one_line_lesson": "只夹短裤脚至一道折以内",
+        "image": "images/diagrams/AP-05_diagram.png",
+        "sha256": "493c0e7a1bae8b528f09a253ca65ec89cbf4b420bc42806e6f04016ad4766328"
+      },
+      {
+        "card_id": "AP-06",
+        "title": "工装内摆拖过裤头",
+        "source_case": "V002-05",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-10",
+        "fatal_code": "C2",
+        "seen": "中央内摆过长，遮住敞襟间的腰位",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "L04",
+          "L05"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "直身烟草工装外套",
+            "fit": "直身肩袖留量",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "深褐亨利领",
+            "fit": "长摆放在裤腰外",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "靛蓝直筒牛仔",
+            "fit": "靛蓝从臀线直落"
+          },
+          {
+            "role": "shoes",
+            "desc": "棕工装靴",
+            "fit": "棕靴接裤宽"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "placket",
+            "amount_cm": 14,
+            "desc": "门襟净宽"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 10,
+            "desc": "长摆遮挡腰位"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "烟草",
+              "hex": "#81573D",
+              "ratio": 0.41315
+            },
+            {
+              "name": "靛蓝",
+              "hex": "#344354",
+              "ratio": 0.3942
+            }
+          ],
+          "bridge": [
+            {
+              "name": "褐灰",
+              "hex": "#453D38",
+              "ratio": 0.19038
+            }
+          ],
+          "accent": [
+            {
+              "name": "骨白",
+              "hex": "#E2D4BB",
+              "ratio": 0.00227
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "反例诊断：中央内摆过长，遮住敞襟间的腰位。只将亨利领前摆收进腰头。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "直身肩袖留量",
+          "A2_waist": "中央内摆过长，遮住敞襟间的腰位",
+          "A3_trouser": "靛蓝从臀线直落",
+          "A4_shoe_hem": "棕靴接裤宽"
+        },
+        "texture_axes": [
+          "磨洗帆布",
+          "亨利罗纹",
+          "粗斜纹牛仔"
+        ],
+        "counterfactual": [
+          "只将亨利领前摆收进腰头，复查敞襟跨过自然腰。"
+        ],
+        "transfer": {
+          "broad_athletic": "只将亨利领前摆收进腰头，抱臂复查肩背。",
+          "slim_clean": "只将亨利领前摆收进腰头，垂手复查肩角。",
+          "retro_stocky": "只将亨利领前摆收进腰头，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-06",
+        "one_line_lesson": "只将亨利领前摆收进腰头",
+        "image": "images/diagrams/AP-06_diagram.png",
+        "sha256": "ab643fd51cfae967ba82a093287ee1b5e36fa4d881ba14e23120d5855ac86af2"
+      },
+      {
+        "card_id": "AP-07",
+        "title": "正装场合露出跑鞋",
+        "source_case": "V004-01",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-11",
+        "fatal_code": "C5",
+        "seen": "指定正装场合，西裤下的厚白运动底偏休闲",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "broad_athletic",
+          "slim_clean"
+        ],
+        "rule_ids": [
+          "S01",
+          "S02"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "正肩短皮衣",
+            "fit": "正肩高光收窄",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "黑衬衫红袖里",
+            "fit": "衬衫齐腰收净",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "黑直线西裤",
+            "fit": "西裤侧缝削平外弧"
+          },
+          {
+            "role": "shoes",
+            "desc": "厚底跑鞋",
+            "fit": "指定正装场合，西裤下的厚白运动底偏休闲"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "cuff",
+            "amount_cm": 1,
+            "desc": "红袖里"
+          },
+          {
+            "point": "hem",
+            "amount_cm": 0,
+            "desc": "内搭不越过裤头"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "皮黑",
+              "hex": "#1F2024",
+              "ratio": 0.37316
+            },
+            {
+              "name": "墨灰",
+              "hex": "#323338",
+              "ratio": 0.4179
+            }
+          ],
+          "bridge": [
+            {
+              "name": "炭灰",
+              "hex": "#3A3A41",
+              "ratio": 0.14422
+            }
+          ],
+          "accent": [
+            {
+              "name": "枣红",
+              "hex": "#833C42",
+              "ratio": 0.007
+            },
+            {
+              "name": "白",
+              "hex": "#EFECE3",
+              "ratio": 0.05772
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "neutral",
+          "face_contrast": "high",
+          "why_it_works": "反例诊断：指定正装场合，西裤下的厚白运动底偏休闲。只换低光窄头皮鞋。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "正肩高光收窄",
+          "A2_waist": "衬衫齐腰收净",
+          "A3_trouser": "西裤侧缝削平外弧",
+          "A4_shoe_hem": "指定正装场合，西裤下的厚白运动底偏休闲"
+        },
+        "texture_axes": [
+          "皮革窄亮带",
+          "平纹细衬衫",
+          "吸光垂裤"
+        ],
+        "counterfactual": [
+          "只换低光窄头皮鞋，复查窄头皮鞋接中缝。"
+        ],
+        "transfer": {
+          "broad_athletic": "只换低光窄头皮鞋，抱臂复查肩背。",
+          "slim_clean": "只换低光窄头皮鞋，垂手复查肩角。",
+          "retro_stocky": "只换低光窄头皮鞋，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-07",
+        "one_line_lesson": "只换低光窄头皮鞋",
+        "image": "images/diagrams/AP-07_diagram.png",
+        "sha256": "9aec05c586542ce6eea7ebe4b28832d999c69e53022d988cc28c2a8e6f40ba98"
+      },
+      {
+        "card_id": "AP-08",
+        "title": "暖格换成强紫",
+        "source_case": "V004-02",
+        "source_note": "由原例机制推演，配件、裤鞋、尺寸与色卡为图版设计值。",
+        "positive_card_id": "AN-12",
+        "fatal_code": "C3",
+        "seen": "高彩紫格和黄靴彼此孤立，冷暖缺少缓冲",
+        "license": "redrawn",
+        "distribution": "public_safe",
+        "polarity": "counterexample",
+        "archetypes": [
+          "slim_clean",
+          "retro_stocky"
+        ],
+        "rule_ids": [
+          "T07",
+          "T09"
+        ],
+        "layers": [
+          {
+            "role": "outerwear",
+            "desc": "羊羔绒翻领牛仔夹克",
+            "fit": "绒领沿肩摊平",
+            "closure": "open"
+          },
+          {
+            "role": "top",
+            "desc": "紫色格衬衫",
+            "fit": "格摆只探出一小截",
+            "closure": "closed"
+          },
+          {
+            "role": "bottom",
+            "desc": "水洗宽直筒牛仔",
+            "fit": "宽口保留水洗线"
+          },
+          {
+            "role": "shoes",
+            "desc": "旧感黄靴",
+            "fit": "黄靴厚边接地"
+          }
+        ],
+        "reveal_points": [
+          {
+            "point": "hem",
+            "amount_cm": 3,
+            "desc": "格纹短摆"
+          },
+          {
+            "point": "cuff",
+            "amount_cm": 2,
+            "desc": "卷出同色袖边"
+          }
+        ],
+        "color_logic": {
+          "base": [
+            {
+              "name": "旧靛",
+              "hex": "#526981",
+              "ratio": 0.39385
+            },
+            {
+              "name": "水洗蓝",
+              "hex": "#758699",
+              "ratio": 0.41932
+            }
+          ],
+          "bridge": [
+            {
+              "name": "强紫",
+              "hex": "#8E39DC",
+              "ratio": 0.11647
+            }
+          ],
+          "accent": [
+            {
+              "name": "羊羔白",
+              "hex": "#E8DCC4",
+              "ratio": 0.07036
+            }
+          ],
+          "bottom_light": [],
+          "temperature": "bridged",
+          "face_contrast": "medium",
+          "why_it_works": "反例诊断：高彩紫格和黄靴彼此孤立，冷暖缺少缓冲。只换回带棕线的暗格衬衫。"
+        },
+        "geometry_anchors": {
+          "A1_shoulder": "绒领沿肩摊平",
+          "A2_waist": "高彩紫格和黄靴彼此孤立，冷暖缺少缓冲",
+          "A3_trouser": "宽口保留水洗线",
+          "A4_shoe_hem": "黄靴厚边接地"
+        },
+        "texture_axes": [
+          "长绒领",
+          "细格布",
+          "褪色硬牛仔"
+        ],
+        "counterfactual": [
+          "只换回带棕线的暗格衬衫，复查格摆只探出一小截。"
+        ],
+        "transfer": {
+          "broad_athletic": "只换回带棕线的暗格衬衫，抱臂复查肩背。",
+          "slim_clean": "只换回带棕线的暗格衬衫，垂手复查肩角。",
+          "retro_stocky": "只换回带棕线的暗格衬衫，坐起复查腰位。"
+        },
+        "anti_pattern_id": "AP-08",
+        "one_line_lesson": "只换回带棕线的暗格衬衫",
+        "image": "images/diagrams/AP-08_diagram.png",
+        "sha256": "426eac5e7569aa8d876f43424addb5f7bdb1a7213adfb71523de3106371ec92a"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "archetype_id": "broad_athletic",
+      "fictional": true,
+      "build": "宽肩运动型，肩背饱满",
+      "contrast": "high",
+      "focus": "正肩夹克敞开，浅领口配直筒裤"
+    },
+    {
+      "archetype_id": "slim_clean",
+      "fictional": true,
+      "build": "清瘦直身型，骨架窄",
+      "contrast": "low",
+      "focus": "挺括短外套增加肩胸量感，裤线留垂度"
+    },
+    {
+      "archetype_id": "retro_stocky",
+      "fictional": true,
+      "build": "厚实圆身型，腰腹饱满",
+      "contrast": "medium",
+      "focus": "敞开深色外层，内搭低对比，保留两条纵线"
+    }
+  ],
+  "wardrobe": [
+    {
+      "id": "wish_black_mockneck",
+      "name": "墨黑 14 针正肩美利奴细针半高领",
+      "category": {
+        "group": "top"
+      },
+      "color": "#18181B",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_black_mockneck.png",
+      "sha256": "50c6dfd3330b1356c31fea8f3c502dd73c671d7ead82bf346f6d8d139e8\u0034736c"
+    },
+    {
+      "id": "wish_brown_belt",
+      "name": "深棕全粒面牛皮腰带",
+      "category": {
+        "group": "accessory"
+      },
+      "color": "#493327",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_brown_belt.png",
+      "sha256": "796bd18\u0034d1ec52ca9a213a0e9fd2ff6ed91caedba0cf58b8c1bed195da579fd5"
+    },
+    {
+      "id": "wish_brown_chelsea",
+      "name": "深巧克力棕翻毛皮切尔西靴",
+      "category": {
+        "group": "shoes"
+      },
+      "color": "#3E2A1F",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_brown_chelsea.png",
+      "sha256": "59c7e50496f3d6977535c9a43cd4bef91197fcb79e1c2d2f0ae0ee2286f16723"
+    },
+    {
+      "id": "wish_brown_derby",
+      "name": "深咖啡棕圆杏头厚沿条德比鞋",
+      "category": {
+        "group": "shoes"
+      },
+      "color": "#493327",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_brown_derby.png",
+      "sha256": "c64be23afd33139385b6a747fabc031a954ebae9655a8e5de78b72c8f9e51c0b"
+    },
+    {
+      "id": "wish_burgundy_mockneck",
+      "name": "暗酒红细针美利奴薄立领中层",
+      "category": {
+        "group": "top"
+      },
+      "color": "#641E2B",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_burgundy_mockneck.png",
+      "sha256": "1ff2944814137c0ced91491ce80b757976b8b4b09ac6b8dac3fb0d5c9b3e318\u0032"
+    },
+    {
+      "id": "wish_caramel_knit",
+      "name": "暖焦糖 14 针美利奴薄拉链针织中层",
+      "category": {
+        "group": "top"
+      },
+      "color": "#9C6338",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_caramel_knit.png",
+      "sha256": "a62943659764e4a3603013bf0f8d07610bb87f1ebfdbe7d2d45fcafc2382b706"
+    },
+    {
+      "id": "wish_charcoal_overcoat",
+      "name": "炭灰人字纹插肩羊毛长大衣",
+      "category": {
+        "group": "outerwear"
+      },
+      "color": "#3F4349",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_charcoal_overcoat.png",
+      "sha256": "335eeaf88c2c2a9a3e94910d72ab7e4ed24ac7ab0fbf08bb867dc26d2f1190cf"
+    },
+    {
+      "id": "wish_charcoal_trousers",
+      "name": "蓝调炭灰高腰单褶羊毛垂感西裤",
+      "category": {
+        "group": "bottom"
+      },
+      "color": "#454A50",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_charcoal_trousers.png",
+      "sha256": "777b7565ec2f3d9800d2719ac73be92fd5cda406889defc55ab4ca942f71c87d"
+    },
+    {
+      "id": "wish_cobalt_scarf",
+      "name": "钴蓝 / 克莱因蓝纯色羊毛围巾",
+      "category": {
+        "group": "accessory"
+      },
+      "color": "#1E4DB7",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_cobalt_scarf.png",
+      "sha256": "3df1acb46a665176aa4853a491c7ebef0d2bf1feee14ac8\u0034b074c97e6f737ebd"
+    },
+    {
+      "id": "wish_ecru_jeans",
+      "name": "本白 13.5oz 中高腰直筒牛仔",
+      "category": {
+        "group": "bottom"
+      },
+      "color": "#EFECE2",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_ecru_jeans.png",
+      "sha256": "a61452abab779cd13ebe3e13b0645cbea08d28f00454ad7fb6b614e0374aa771"
+    },
+    {
+      "id": "wish_iceblue_oxford",
+      "name": "冰川浅蓝重磅牛津纺衬衫",
+      "category": {
+        "group": "top"
+      },
+      "color": "#ABC4D7",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_iceblue_oxford.png",
+      "sha256": "63de1792f74ee9b5783de926708\u0034fa3bab9e04d7a9768b726c9933ac6fc8f8c7"
+    },
+    {
+      "id": "wish_navy_zip_knit",
+      "name": "深藏青 14 针薄美利奴拉链开衫",
+      "category": {
+        "group": "top"
+      },
+      "color": "#1D2940",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_navy_zip_knit.png",
+      "sha256": "6042068de692eddeed4cdaaeb5c5f2e217aa6dcceb7d232fa6ece6ff8286bf51"
+    },
+    {
+      "id": "wish_petrol_knit",
+      "name": "深石油蓝绿 14 针美利奴细针圆领",
+      "category": {
+        "group": "top"
+      },
+      "color": "#174B4B",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_petrol_knit.png",
+      "sha256": "faa7e681ca7a5ac7ef6f4d3c786b0925bbd032ce78bdce8\u0034b6c82707ddebeaa5"
+    },
+    {
+      "id": "wish_plaid_shirt",
+      "name": "复古蓝棕格纹薄棉过渡衬衫",
+      "category": {
+        "group": "top"
+      },
+      "color": "#33485E",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_plaid_shirt.png",
+      "sha256": "349e01b548ec11d6504112ec0be4485db47c69506ebfe49c2a1d10d1be8a33c7"
+    },
+    {
+      "id": "wish_striped_collar_polo",
+      "name": "冰蓝翻领 × 棕蓝条纹 V 领薄针织 Polo",
+      "category": {
+        "group": "top"
+      },
+      "color": "#9FC3DC",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_striped_collar_polo.png",
+      "sha256": "1598663af7e2c9f8b10e82faa3ed8875060241a2fc443fed9eca5576a73a4ddf"
+    },
+    {
+      "id": "wish_wool_blouson",
+      "name": "深炭灰重磅羊毛呢短款拉链外套",
+      "category": {
+        "group": "outerwear"
+      },
+      "color": "#32353B",
+      "is_real_photo": false,
+      "is_wishlist": false,
+      "image": "images/garments/wish_wool_blouson.png",
+      "sha256": "701b14930bf53035250bc436754a3f1dc5780523f67d40bfd2729fc8f09577ce"
+    }
+  ],
+  "rights": {
+    "distribution": "public_safe",
+    "garments": "Fitforge 原创透明插画",
+    "diagrams": [
+      {
+        "card_id": "AN-01",
+        "image": "images/diagrams/AN-01_diagram.png",
+        "license": "redrawn",
+        "sha256": "275dd1180830683367d114150911d1b1765f6ad56bbd6aaee7e871060296af14"
+      },
+      {
+        "card_id": "AN-02",
+        "image": "images/diagrams/AN-02_diagram.png",
+        "license": "redrawn",
+        "sha256": "41404f15d5a4499ab0a14e263352db99af708\u0034816fc9388dbf7b6aa6ffdba96b"
+      },
+      {
+        "card_id": "AN-03",
+        "image": "images/diagrams/AN-03_diagram.png",
+        "license": "redrawn",
+        "sha256": "dc6475589f9a9b1532c78300a22ad387f58\u0034dc20650e57e4dda5a139d6f04be9"
+      },
+      {
+        "card_id": "AN-04",
+        "image": "images/diagrams/AN-04_diagram.png",
+        "license": "redrawn",
+        "sha256": "c941e5f13313f762ef35107400fb21b10f8f77c732c6ae3bf50792cc7e6b1aa8"
+      },
+      {
+        "card_id": "AN-05",
+        "image": "images/diagrams/AN-05_diagram.png",
+        "license": "redrawn",
+        "sha256": "426e47a019d5e80485cbdce25eb09902a37e16ef8d65610c778e36f9d333c39e"
+      },
+      {
+        "card_id": "AN-06",
+        "image": "images/diagrams/AN-06_diagram.png",
+        "license": "redrawn",
+        "sha256": "f963616f5f6d004b6d41497202c453f2d01f66287b717755423600867bd63692"
+      },
+      {
+        "card_id": "AN-07",
+        "image": "images/diagrams/AN-07_diagram.png",
+        "license": "redrawn",
+        "sha256": "3e617499ae29b9f525095312f67c356ab2da811bbf0a136b568b38be06758f23"
+      },
+      {
+        "card_id": "AN-08",
+        "image": "images/diagrams/AN-08_diagram.png",
+        "license": "redrawn",
+        "sha256": "2a8f35ee57ab2ab2fce39529fc60eb050eee1368351e6bb8acfbbe9933ed43e1"
+      },
+      {
+        "card_id": "AN-09",
+        "image": "images/diagrams/AN-09_diagram.png",
+        "license": "redrawn",
+        "sha256": "596f4f074a327eba7f760ef12924fc922864dc60f820c1b11dd4dfc6da40f882"
+      },
+      {
+        "card_id": "AN-10",
+        "image": "images/diagrams/AN-10_diagram.png",
+        "license": "redrawn",
+        "sha256": "391324308da04661213b51816e9be78f7120428e113ba58a2456e1cdde1512da"
+      },
+      {
+        "card_id": "AN-11",
+        "image": "images/diagrams/AN-11_diagram.png",
+        "license": "redrawn",
+        "sha256": "6b5cabab64866f1ee1de31b45bdb9d13f98868050502bb3f64397c611d0064b2"
+      },
+      {
+        "card_id": "AN-12",
+        "image": "images/diagrams/AN-12_diagram.png",
+        "license": "redrawn",
+        "sha256": "b925b800a6fde240ad94c7c346b22d34f9904cf179440b7d362c21fa7b25bd11"
+      },
+      {
+        "card_id": "AN-13",
+        "image": "images/diagrams/AN-13_diagram.png",
+        "license": "redrawn",
+        "sha256": "7944c045278801a49adde3f571d0814d34e471e39014a530ca9be3af00f155e5"
+      },
+      {
+        "card_id": "AN-14",
+        "image": "images/diagrams/AN-14_diagram.png",
+        "license": "redrawn",
+        "sha256": "f24adacf448b5a58f069b79fc31503581c78cba434463e85f099433abda1f97e"
+      },
+      {
+        "card_id": "AN-15",
+        "image": "images/diagrams/AN-15_diagram.png",
+        "license": "redrawn",
+        "sha256": "46205044e44c7b3cee408fe64183e927988b8bc7856b5d52ff615a3a178e0244"
+      },
+      {
+        "card_id": "AN-16",
+        "image": "images/diagrams/AN-16_diagram.png",
+        "license": "redrawn",
+        "sha256": "24f7471e5fd7afd7db772e746c61ad44d33854aef9aa66288e37191e753e6025"
+      },
+      {
+        "card_id": "AP-01",
+        "image": "images/diagrams/AP-01_diagram.png",
+        "license": "redrawn",
+        "sha256": "2083bb37cf6cdc78d9857733b510c523f460f83c518\u0034d4988\u00349be2e0ad440dee"
+      },
+      {
+        "card_id": "AP-02",
+        "image": "images/diagrams/AP-02_diagram.png",
+        "license": "redrawn",
+        "sha256": "b21122d557a938872f03ccf943ed76eb9f8b40528135718371c5b40f3535369e"
+      },
+      {
+        "card_id": "AP-03",
+        "image": "images/diagrams/AP-03_diagram.png",
+        "license": "redrawn",
+        "sha256": "172ccb4a91ee767159a7b516bf1804b8fe3d158b4e2e5c92a633bbc2517c2615"
+      },
+      {
+        "card_id": "AP-04",
+        "image": "images/diagrams/AP-04_diagram.png",
+        "license": "redrawn",
+        "sha256": "306448ed34667a09c5073039e52317bae590e00280788\u003419d00aaa3dfa0d44ef"
+      },
+      {
+        "card_id": "AP-05",
+        "image": "images/diagrams/AP-05_diagram.png",
+        "license": "redrawn",
+        "sha256": "493c0e7a1bae8b528f09a253ca65ec89cbf4b420bc42806e6f04016ad4766328"
+      },
+      {
+        "card_id": "AP-06",
+        "image": "images/diagrams/AP-06_diagram.png",
+        "license": "redrawn",
+        "sha256": "ab643fd51cfae967ba82a093287ee1b5e36fa4d881ba14e23120d5855ac86af2"
+      },
+      {
+        "card_id": "AP-07",
+        "image": "images/diagrams/AP-07_diagram.png",
+        "license": "redrawn",
+        "sha256": "9aec05c586542ce6eea7ebe4b28832d999c69e53022d988cc28c2a8e6f40ba98"
+      },
+      {
+        "card_id": "AP-08",
+        "image": "images/diagrams/AP-08_diagram.png",
+        "license": "redrawn",
+        "sha256": "426eac5e7569aa8d876f43424addb5f7bdb1a7213adfb71523de3106371ec92a"
+      }
+    ],
+    "notice": "仅收录项目原创插画及可公开的重绘图版，第三方摄影与肖像不在本包授权范围内。"
+  },
+  "files": {
+    "capabilities_manifest": "capabilities_manifest.json",
+    "rules": "rules.json",
+    "visual_aesthetic_atlas": "visual_aesthetic_atlas.json",
+    "demo_wardrobe": "demo_wardrobe.json",
+    "rights_manifest": "rights_manifest.json",
+    "validation_report": "validation_report.json",
+    "guide": "README_FOR_MUSE.md"
+  }
+}

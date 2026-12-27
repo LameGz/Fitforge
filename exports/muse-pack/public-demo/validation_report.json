@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "scope": "public",
+  "ok": true,
+  "images": 40,
+  "inline_verified": 0,
+  "decoded": 40,
+  "sha256_verified": 40,
+  "video_files": 0,
+  "wardrobe": 16,
+  "wishlist": 0,
+  "rules": 31,
+  "cards": 16,
+  "anti_patterns": 8,
+  "atlas_photos": 0,
+  "sources": {},
+  "pending_diagrams": []
+}

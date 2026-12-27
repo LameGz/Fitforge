@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "rules_dir": "knowledge/rules/v1.0.0",
+  "corpus": [
+    "knowledge/corpus/video_001_looks.jsonl"
+  ]
+}

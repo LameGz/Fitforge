@@ -1,0 +1,239 @@
+{
+  "version": "2.0.0",
+  "offline": [
+    "wardrobe",
+    "styling_rules",
+    "image_references"
+  ],
+  "connection": "以下是接口契约。套件离线可读，实时调用需要另行连接和授权，先检查宿主工具列表。",
+  "api_v1": [
+    {
+      "method": "GET",
+      "path": "/api/v1/context",
+      "description": "读取规则、画像与衣物上下文"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wardrobe",
+      "description": "查询现役衣橱"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wishlist",
+      "description": "查询待购单品"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/evaluate",
+      "description": "按 item_ids 评估一套搭配"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recommend",
+      "description": "按天气、场景和锚点推荐搭配"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat",
+      "description": "提交 message 与可选天气进行穿搭咨询"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/openapi-guide",
+      "description": "读取接口指南"
+    }
+  ],
+  "api_v2": [
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "description": "读取会话状态"
+    },
+    {
+      "method": "POST",
+      "path": "/api/owner/unlock",
+      "description": "解锁所有者会话"
+    },
+    {
+      "method": "POST",
+      "path": "/api/owner/lock",
+      "description": "锁定会话"
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/archetypes",
+      "description": "列举虚构体型"
+    },
+    {
+      "method": "GET",
+      "path": "/api/demo/archetypes/{archetype_id}",
+      "description": "读取演示衣橱和示例"
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/onboarding",
+      "description": "生成演示风格卡"
+    },
+    {
+      "method": "POST",
+      "path": "/api/demo/critique",
+      "description": "评估演示搭配"
+    },
+    {
+      "method": "GET",
+      "path": "/api/critiques/{critique_id}",
+      "description": "只读查询评价"
+    },
+    {
+      "method": "POST",
+      "path": "/api/critic/review",
+      "description": "视觉评价和单件调整"
+    },
+    {
+      "method": "POST",
+      "path": "/api/critic/fix",
+      "description": "排列调整选项"
+    },
+    {
+      "method": "GET",
+      "path": "/api/anatomy/cards",
+      "description": "筛选视觉解剖卡"
+    },
+    {
+      "method": "POST",
+      "path": "/api/daily/checkin",
+      "description": "记录穿着"
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily/calendar",
+      "description": "查询月历"
+    },
+    {
+      "method": "POST",
+      "path": "/api/daily/laundry/{item_id}",
+      "description": "更新洗涤状态"
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily/formulas",
+      "description": "查询常穿公式"
+    },
+    {
+      "method": "GET",
+      "path": "/api/muse/status",
+      "description": "查询套件状态"
+    },
+    {
+      "method": "POST",
+      "path": "/api/muse/rebuild",
+      "description": "重建套件"
+    },
+    {
+      "method": "GET",
+      "path": "/api/muse/download/{scope}",
+      "description": "按权限下载套件"
+    }
+  ],
+  "fastmcp": {
+    "transports": [
+      "stdio",
+      "streamable-http"
+    ],
+    "tools": [
+      {
+        "name": "get_wardrobe",
+        "description": "读取现役衣物",
+        "parameters": [],
+        "required": []
+      },
+      {
+        "name": "get_today_context",
+        "description": "获取当日搭配上下文",
+        "parameters": [
+          "city"
+        ],
+        "required": []
+      },
+      {
+        "name": "retrieve_visual_references",
+        "description": "检索视觉解剖案例",
+        "parameters": [
+          "item_ids",
+          "archetype"
+        ],
+        "required": [
+          "item_ids"
+        ]
+      },
+      {
+        "name": "suggest_outfit",
+        "description": "按条件建议一套穿搭",
+        "parameters": [
+          "weather",
+          "occasion",
+          "anchor_item_id",
+          "include_wishlist"
+        ],
+        "required": []
+      },
+      {
+        "name": "critique_outfit",
+        "description": "诊断一套穿搭并给出依据",
+        "parameters": [
+          "item_ids",
+          "weather",
+          "occasion",
+          "use_vlm"
+        ],
+        "required": [
+          "item_ids"
+        ]
+      },
+      {
+        "name": "preview_outfit_repair",
+        "description": "预览单件调整效果",
+        "parameters": [
+          "item_ids",
+          "locked_item_ids",
+          "weather",
+          "allow_wishlist"
+        ],
+        "required": [
+          "item_ids"
+        ]
+      },
+      {
+        "name": "record_wear",
+        "description": "记录穿着，写入前需确认",
+        "parameters": [
+          "item_ids",
+          "rating",
+          "would_repeat",
+          "date",
+          "notes"
+        ],
+        "required": [
+          "item_ids",
+          "rating",
+          "would_repeat"
+        ]
+      },
+      {
+        "name": "record_feedback",
+        "description": "记录用户反馈，写入前需确认",
+        "parameters": [
+          "outfit_id",
+          "rating",
+          "would_repeat",
+          "notes"
+        ],
+        "required": [
+          "outfit_id",
+          "rating",
+          "would_repeat"
+        ]
+      }
+    ]
+  }
+}

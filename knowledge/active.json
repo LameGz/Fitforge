@@ -1,0 +1,27 @@
+{
+  "active_version": "2.0.0",
+  "previous_version": "1.3.0",
+  "rules_dir": "knowledge/rules/v2.0.0",
+  "domains": [
+    "layering",
+    "tonal-color",
+    "volume-fabric",
+    "style-coherence"
+  ],
+  "corpus_files": [
+    "knowledge/corpus/video_001_looks.jsonl",
+    "knowledge/corpus/video_002_looks.jsonl",
+    "knowledge/corpus/video_003_looks.jsonl",
+    "knowledge/corpus/video_004_looks.jsonl",
+    "knowledge/corpus/video_005_looks.jsonl"
+  ],
+  "version": "2.0.0",
+  "corpus": [
+    "knowledge/corpus/video_001_looks.jsonl",
+    "knowledge/corpus/video_002_looks.jsonl",
+    "knowledge/corpus/video_003_looks.jsonl",
+    "knowledge/corpus/video_004_looks.jsonl",
+    "knowledge/corpus/video_005_looks.jsonl"
+  ],
+  "anatomy_dir": "knowledge/anatomy/v2.0.0"
+}

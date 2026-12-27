@@ -1,0 +1,520 @@
+{
+  "version": "2.0.0",
+  "rules": [
+    {
+      "domain": "layering",
+      "id": "L01",
+      "title": "有袖外层逐层包住",
+      "status": "supported",
+      "core_principle": "内层控制多余布量，中层留活动空间，外层决定轮廓。",
+      "applies_when": [
+        "有袖硬外套或冬季三层，内袖和腰腹易堆"
+      ],
+      "failure_modes": [
+        "落肩肥大打底加厚毛衣顶住外壳，衣摆层层外翻"
+      ],
+      "exceptions": [
+        "温暖时省中层，蓬松无袖外层另看L02"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L02",
+      "title": "马甲看可见袖量",
+      "status": "supported",
+      "core_principle": "马甲外穿时，袖子属于可见轮廓。",
+      "applies_when": [
+        "躯干蓬松而手臂只剩紧贴一层"
+      ],
+      "failure_modes": [
+        "躯干鼓、袖管突然变细"
+      ],
+      "exceptions": [
+        "薄马甲夹在夹克里只负责过渡，不要额外加厚袖"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L03",
+      "title": "给颈前留出开口",
+      "status": "supported",
+      "core_principle": "让一层负责领型，避免高领、毛领、花纹在下巴处叠成几道。",
+      "applies_when": [
+        "高立领或毛领在颈前拥挤"
+      ],
+      "failure_modes": [
+        "高毛衣领顶着外毛领，条纹分割领口"
+      ],
+      "exceptions": [
+        "怕冷或不愿露肤可保留高领，简化外领和图案",
+        "两层立领能错开且不顶下巴，可走L07。"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L04",
+      "title": "下摆只标一次腰位",
+      "status": "supported",
+      "core_principle": "露边用于确定边界，已有收腰就保护那道线。",
+      "applies_when": [
+        "长内摆压低比例，或上下近色腰位模糊"
+      ],
+      "failure_modes": [
+        "整圈宽亮边形成第二条低腰线"
+      ],
+      "exceptions": [
+        "刻意长层次可留长摆，先确认分界符合目标",
+        "平直全闭款腰位消失，可像V002-01收抽绳同时试短白边。已有清楚收口再露长亮边则撤，比较V001-26与V003-04。"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L05",
+      "title": "用门襟分开横向宽面",
+      "status": "supported",
+      "core_principle": "两条纵边或小V能切开宽肩、绗缝与厚面。",
+      "applies_when": [
+        "肩外撑、前片整块或内外紧连",
+        "上半部需闭合，腰间可以开口"
+      ],
+      "failure_modes": [
+        "只换浅色却仍整面封死"
+      ],
+      "exceptions": [
+        "需全闭就用斜包带、裤纹或围巾替代，勿为露层牺牲保暖"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L06",
+      "title": "中层先指定任务",
+      "status": "supported",
+      "core_principle": "中层可以改变颜色相邻关系，或连接风格与材质。",
+      "applies_when": [
+        "内外近色粘连、反差过猛或风格脱节"
+      ],
+      "failure_modes": [
+        "加层后既看不见又把前片顶鼓"
+      ],
+      "exceptions": [
+        "空间不足用领边或配件接色，不强求三件"
+      ]
+    },
+    {
+      "domain": "layering",
+      "id": "L07",
+      "title": "同色立领错层，腰间开小口",
+      "status": "supported",
+      "core_principle": "同色领可以靠明度和高度分开。",
+      "applies_when": [
+        "两层立领薄而能错开，目标是保留冷峻感"
+      ],
+      "failure_modes": [
+        "两道硬领齐顶下巴或露带后灌风"
+      ],
+      "exceptions": [
+        "厚毛领或怕冷时退回L03，拉好外层。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T01",
+      "title": "同色底拉开一档",
+      "status": "supported",
+      "core_principle": "同一色相允许有不同深浅，先让大面积分得开。",
+      "applies_when": [
+        "全高明度发平或近色上下失去腰位",
+        "同色内外领融在一起，或全浅大件锁定"
+      ],
+      "failure_modes": [
+        "每件都浅又都平滑，腰位读不出"
+      ],
+      "exceptions": [
+        "浅色需保留轻盈感时先用质地或局部深线，避免硬切黑裤",
+        "上下牛仔已有跳差时停止加深，改用L06隔开。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T02",
+      "title": "全暗把亮处往上放",
+      "status": "supported",
+      "core_principle": "靠近脸的小亮区可以提高视觉重心，过渡灰能缓和跳差。",
+      "applies_when": [
+        "全低明度或黑色内外粘连"
+      ],
+      "failure_modes": [
+        "只提亮鞋，视线仍在脚边",
+        "把灰黑深浅误称彩度高低"
+      ],
+      "exceptions": [
+        "刻意全黑用光泽或纹理差，不必加白",
+        "刷蜡机车已靠光泽、带扣与鞋尖形成焦点时按S04停手。",
+        "个人推演（非视频原例） · 肤发对比高且深色面料有明显肌理差时，靠绞花、哑光和光面分层，保留全暗轮廓。黑白分界或树莓红与黑边也能呼应五官。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T03",
+      "title": "浅色膨胀时保留深中心",
+      "status": "supported",
+      "core_principle": "在浅框内露出较窄深面，可减小连续浅色面积。",
+      "applies_when": [
+        "浅外套显得向两侧扩张且能看见内层"
+      ],
+      "failure_modes": [
+        "黑内搭被完全遮住，仍期待中心变窄"
+      ],
+      "exceptions": [
+        "浅淡彩色以清爽为目标时优先T05，厚灰同色粘连也可反向提亮内领"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T04",
+      "title": "强彩让下装退后",
+      "status": "supported",
+      "core_principle": "大面积鲜艳上衣已有视觉冲击，深素底让主角清楚。",
+      "applies_when": [
+        "鲜亮彩色外套与浅亮或繁复下装同时抢眼"
+      ],
+      "failure_modes": [
+        "下装又亮又有大印花，两个焦点争抢"
+      ],
+      "exceptions": [
+        "只在小面积点彩时看T08，浅淡彩色另看T05",
+        "个人推演（非视频原例） · 晴天、高肤发对比、树莓酒红硬壳、纯色无工装侧袋的直筒白牛仔、黑色内层和黑鞋同时成立时，可试高对比城市搭法。雨天或亮裤有侧袋则回到深素底。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T05",
+      "title": "浅淡彩缩小明度跳差",
+      "status": "supported",
+      "core_principle": "低饱和且偏浅的彩色宜保留轻盈过渡。",
+      "applies_when": [
+        "浅雾蓝等与黑裤呈断层，目标清爽"
+      ],
+      "failure_modes": [
+        "不看明度，所有彩色都配黑"
+      ],
+      "exceptions": [
+        "深而灰的颜色不自动归此类，若裤子固定深色用T10"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T06",
+      "title": "同色号不同材质过渡",
+      "status": "supported",
+      "core_principle": "相邻上身层同色系，用不同材质、纹理或明度分开边界。",
+      "applies_when": [
+        "由外向内比较相邻上衣，目标是同调且能看清层次。"
+      ],
+      "failure_modes": [
+        "同色同料同明度糊成一片",
+        "仅因字段缺失造成材质集合不同，需复核实物"
+      ],
+      "exceptions": [
+        "冷暖两层不能按同调计分。无彩色跨明度档位改看T01、T02。",
+        "V001-30 支持灰色织物的视觉过渡。原片没有量化色板，不能据此反推引擎阈值。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T07",
+      "title": "多色图案先内部取色",
+      "status": "supported",
+      "core_principle": "图案已有颜色关系，取其中一色移到大件，或分配给几处皮件。",
+      "applies_when": [
+        "迷彩、格纹等已经承担图案焦点"
+      ],
+      "failure_modes": [
+        "上下都复杂，或把纯色原样铺满全身"
+      ],
+      "exceptions": [
+        "纯色无内部层次，改试明度差"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T08",
+      "title": "暗色基底 + 局部吸睛焦点",
+      "status": "supported",
+      "core_principle": "暗底优先只留一个主焦点。其他底色可复用同一色相，避免多个色块争抢。",
+      "applies_when": [
+        "暗外套和暗下装需要一个局部焦点",
+        "需要焦点或已有多个不关联的跳色"
+      ],
+      "failure_modes": [
+        "棕格边和孤立红鞋分散视线，胸前图案又抢戏"
+      ],
+      "exceptions": [
+        "外套已是鲜色主角时无需增色，用裤色配件即可",
+        "一个点缀也可只出现一次，如V003-04的蓝围巾。",
+        "重复同色仅属人工造型建议。多个候选件、银扣反光或单纯白领提亮不自动触发。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T09",
+      "title": "蓝棕冷暖用小面积串联",
+      "status": "supported",
+      "core_principle": "两块冷暖色可以拉开，过渡色负责让它们有联系。",
+      "applies_when": [
+        "蓝牛仔或蓝羽绒配卡其、棕，或反向棕大衣配蓝裤"
+      ],
+      "failure_modes": [
+        "上下各一整块，或中间整片格纹成了第三个主角"
+      ],
+      "exceptions": [
+        "目标轻柔低反差优先T05。灰针织压蓝棕格仅V002-13演示，不强加。"
+      ]
+    },
+    {
+      "domain": "tonal-color",
+      "id": "T10",
+      "title": "让裤色在上身再出现",
+      "status": "supported",
+      "core_principle": "上下差异大时，重复一点裤色给视线一个连接点。",
+      "applies_when": [
+        "裤与外套色差明显，或衣裤鞋分成三截"
+      ],
+      "failure_modes": [
+        "只在脚下重复，腰上仍完全断开"
+      ],
+      "exceptions": [
+        "上下已粘连先用T01或T02，避免一味复制"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V01",
+      "title": "看裤口能否接住上衣",
+      "status": "supported",
+      "core_principle": "上衣体积大时，裤腿要有足够宽度延续到鞋。",
+      "applies_when": [
+        "宽肩、大袖或松毛衣下接紧裤、收脚裤"
+      ],
+      "failure_modes": [
+        "上圆下尖如萝卜，或腿根宽但脚口急收"
+      ],
+      "exceptions": [
+        "保留修身裤时缩短并减薄上层，刻意反差按用户偏好",
+        "合身皮衣的反向问题见V07。短宽收口可放裤摆，整片外撑又叠外弧则查V04。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V02",
+      "title": "软上衣找能立住的裤线",
+      "status": "supported",
+      "core_principle": "支撑来自面料挺度或清晰的垂线。",
+      "applies_when": [
+        "软卫衣、毛衣、蓬松棉服遇到塌软裤"
+      ],
+      "failure_modes": [
+        "上下都塌像睡衣，蓬松棉服加束脚裤像拳击服"
+      ],
+      "exceptions": [
+        "直筒卫裤能保持轮廓时可用，休闲目标可放松"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V03",
+      "title": "顺滑面用质地分层",
+      "status": "supported",
+      "core_principle": "相同光泽、垂感和近似明度叠加会抹平边界。",
+      "applies_when": [
+        "上下都顺滑或同质近色，层次不足"
+      ],
+      "failure_modes": [
+        "只换相近颜色，反光和垂感仍连成平板"
+      ],
+      "exceptions": [
+        "成套面料要保留时用不同质感的内层分隔",
+        "想统一复古质感可同用牛仔，先用深浅或格衫隔开两面。参见V06和L06的风格分支。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V04",
+      "title": "横向外扩时减少第二段弧线",
+      "status": "supported",
+      "core_principle": "量感足够与轮廓外鼓是两个变量。",
+      "applies_when": [
+        "外撑肩、毛里、绗缝横向突出"
+      ],
+      "failure_modes": [
+        "为平衡而一味加宽、侧袋鼓起，上下两段外扩"
+      ],
+      "exceptions": [
+        "刻意茧形可保留弧线，缩小上层外扩量",
+        "短宽上衣若已明显收腰，裤线可从腰向下渐放。窄皮衣遇大外弧另查V07。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V05",
+      "title": "裤长和鞋量一起收尾",
+      "status": "supported",
+      "core_principle": "脚下决定裤线在哪停，鞋的体积和颜色可分开调。",
+      "applies_when": [
+        "裤脚短断、堆叠，或鞋成了最重的一块"
+      ],
+      "failure_modes": [
+        "厚鞋吞掉轻裤，换长裤却堆在鞋面"
+      ],
+      "exceptions": [
+        "刻意露踝或鞋是主角时允许截断，保留其他呼应"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V06",
+      "title": "用线条与材质接风格",
+      "status": "supported",
+      "core_principle": "廓形方向和质地共同决定上下是否像同一套。",
+      "applies_when": [
+        "利落皮夹克配居家条纹或松垮堆褶裤",
+        "同色裤鞋仍显突兀，或想改变整套正式度"
+      ],
+      "failure_modes": [
+        "只换裤色，松垮感仍在"
+      ],
+      "exceptions": [
+        "刻意混搭保留一处共同质地或颜色即可",
+        "上面工装建议针对休闲复古路线，微优雅可用西裤。"
+      ]
+    },
+    {
+      "domain": "volume-fabric",
+      "id": "V07",
+      "title": "合身短皮衣先减裤侧外弧",
+      "status": "supported",
+      "core_principle": "上身窄直、下方突然鼓起会把重心推低。",
+      "applies_when": [
+        "Slim-Fit皮衣配宽弯刀裤出现上窄下鼓的不倒翁轮廓"
+      ],
+      "failure_modes": [
+        "把所有皮衣都配大弯刀裤，或一味换成紧腿裤"
+      ],
+      "exceptions": [
+        "毛里厚、落肩宽的外套从V01起步。用户锁定弯刀裤时可试增加上装肩袖余量，属推演。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S01",
+      "title": "先定正式度，再配裤和鞋",
+      "status": "supported",
+      "core_principle": "主角的裁剪和表面质感决定裤鞋应延续哪种气质。",
+      "applies_when": [
+        "颜色已经连贯，整套仍像来自不同场合"
+      ],
+      "failure_modes": [
+        "只追求同色，忽略鞋头、光泽和裤线"
+      ],
+      "exceptions": [
+        "有意混搭时至少重复一处颜色、材质或线条。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S02",
+      "title": "正肩微优雅皮衣接西裤",
+      "status": "supported",
+      "core_principle": "正肩、平整皮面和精致内里适合利落裤线。",
+      "applies_when": [
+        "正肩短皮衣要保留微优雅，却配了卫裤板鞋"
+      ],
+      "failure_modes": [
+        "上下仍分别偏精致和运动，或衬衫图案盖过外套"
+      ],
+      "exceptions": [
+        "休闲目标允许板鞋。刷蜡机车查S04。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S03",
+      "title": "做旧毛里牛仔接旧感靴",
+      "status": "supported",
+      "core_principle": "水洗、毛里和格纹适合有使用感的鞋面。",
+      "applies_when": [
+        "羊羔绒牛仔走复古工装路线，亮面尖鞋过于正式"
+      ],
+      "failure_modes": [
+        "脚下抛光和尖线抢走整套粗粝感"
+      ],
+      "exceptions": [
+        "追求精致反差时可保留亮鞋，另用皮件呼应。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S04",
+      "title": "刷蜡上装接黑牛仔和窄长靴",
+      "status": "supported",
+      "core_principle": "黑牛仔的质地与尖头靴的方向可以延续刷蜡的锐利感。",
+      "applies_when": [
+        "刷蜡棉服或机车夹克，目标冷峻利落"
+      ],
+      "failure_modes": [
+        "大圆头压住裤口，或亮围巾遮住关键领线"
+      ],
+      "exceptions": [
+        "两条为同博主不同实穿。基础黑棉服缺焦点时可另走T02。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S05",
+      "title": "鞋包皮带用同组色收尾",
+      "status": "supported",
+      "core_principle": "隔开的皮件重复一色能减少零散色块。",
+      "applies_when": [
+        "腰带可见且鞋包没有明确配色，尤其是白底或撞色套装"
+      ],
+      "failure_modes": [
+        "为了凑齐三件额外添包，或额外亮带切断腰位"
+      ],
+      "exceptions": [
+        "V002-08蓝包配棕鞋分别接裤和大衣，V003-02黑鞋包接棕带手套也成立。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S06",
+      "title": "基础小立领试帽子修饰肩颈",
+      "status": "supported",
+      "core_principle": "帽兜可以调整领到肩的可见轮廓。",
+      "applies_when": [
+        "本人觉得小立领空，或自述窄肩、溜肩且想改变肩颈观感"
+      ],
+      "failure_modes": [
+        "颈侧堆厚影响转头，或带尾妨碍行走"
+      ],
+      "exceptions": [
+        "不从照片推断体态缺陷。已有厚帽或毛领就先减层。"
+      ]
+    },
+    {
+      "domain": "style-coherence",
+      "id": "S07",
+      "title": "上简下繁，基础套装按需加焦点",
+      "status": "supported",
+      "core_principle": "把变化留给仍然看得见且比较空的位置。",
+      "applies_when": [
+        "素色上装全闭，或整身基础款过于平淡"
+      ],
+      "failure_modes": [
+        "帽包、亮鞋和印花裤各自抢眼"
+      ],
+      "exceptions": [
+        "上装强彩用T04，机车夹克已有焦点用S04，优先保暖。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "distribution": "public_safe",
+  "garments": "Fitforge 原创透明插画",
+  "diagrams": [
+    {
+      "card_id": "AN-01",
+      "image": "images/diagrams/AN-01_diagram.png",
+      "license": "redrawn",
+      "sha256": "275dd1180830683367d114150911d1b1765f6ad56bbd6aaee7e871060296af14"
+    },
+    {
+      "card_id": "AN-02",
+      "image": "images/diagrams/AN-02_diagram.png",
+      "license": "redrawn",
+      "sha256": "41404f15d5a4499ab0a14e263352db99af708\u0034816fc9388dbf7b6aa6ffdba96b"
+    },
+    {
+      "card_id": "AN-03",
+      "image": "images/diagrams/AN-03_diagram.png",
+      "license": "redrawn",
+      "sha256": "dc6475589f9a9b1532c78300a22ad387f58\u0034dc20650e57e4dda5a139d6f04be9"
+    },
+    {
+      "card_id": "AN-04",
+      "image": "images/diagrams/AN-04_diagram.png",
+      "license": "redrawn",
+      "sha256": "c941e5f13313f762ef35107400fb21b10f8f77c732c6ae3bf50792cc7e6b1aa8"
+    },
+    {
+      "card_id": "AN-05",
+      "image": "images/diagrams/AN-05_diagram.png",
+      "license": "redrawn",
+      "sha256": "426e47a019d5e80485cbdce25eb09902a37e16ef8d65610c778e36f9d333c39e"
+    },
+    {
+      "card_id": "AN-06",
+      "image": "images/diagrams/AN-06_diagram.png",
+      "license": "redrawn",
+      "sha256": "f963616f5f6d004b6d41497202c453f2d01f66287b717755423600867bd63692"
+    },
+    {
+      "card_id": "AN-07",
+      "image": "images/diagrams/AN-07_diagram.png",
+      "license": "redrawn",
+      "sha256": "3e617499ae29b9f525095312f67c356ab2da811bbf0a136b568b38be06758f23"
+    },
+    {
+      "card_id": "AN-08",
+      "image": "images/diagrams/AN-08_diagram.png",
+      "license": "redrawn",
+      "sha256": "2a8f35ee57ab2ab2fce39529fc60eb050eee1368351e6bb8acfbbe9933ed43e1"
+    },
+    {
+      "card_id": "AN-09",
+      "image": "images/diagrams/AN-09_diagram.png",
+      "license": "redrawn",
+      "sha256": "596f4f074a327eba7f760ef12924fc922864dc60f820c1b11dd4dfc6da40f882"
+    },
+    {
+      "card_id": "AN-10",
+      "image": "images/diagrams/AN-10_diagram.png",
+      "license": "redrawn",
+      "sha256": "391324308da04661213b51816e9be78f7120428e113ba58a2456e1cdde1512da"
+    },
+    {
+      "card_id": "AN-11",
+      "image": "images/diagrams/AN-11_diagram.png",
+      "license": "redrawn",
+      "sha256": "6b5cabab64866f1ee1de31b45bdb9d13f98868050502bb3f64397c611d0064b2"
+    },
+    {
+      "card_id": "AN-12",
+      "image": "images/diagrams/AN-12_diagram.png",
+      "license": "redrawn",
+      "sha256": "b925b800a6fde240ad94c7c346b22d34f9904cf179440b7d362c21fa7b25bd11"
+    },
+    {
+      "card_id": "AN-13",
+      "image": "images/diagrams/AN-13_diagram.png",
+      "license": "redrawn",
+      "sha256": "7944c045278801a49adde3f571d0814d34e471e39014a530ca9be3af00f155e5"
+    },
+    {
+      "card_id": "AN-14",
+      "image": "images/diagrams/AN-14_diagram.png",
+      "license": "redrawn",
+      "sha256": "f24adacf448b5a58f069b79fc31503581c78cba434463e85f099433abda1f97e"
+    },
+    {
+      "card_id": "AN-15",
+      "image": "images/diagrams/AN-15_diagram.png",
+      "license": "redrawn",
+      "sha256": "46205044e44c7b3cee408fe64183e927988b8bc7856b5d52ff615a3a178e0244"
+    },
+    {
+      "card_id": "AN-16",
+      "image": "images/diagrams/AN-16_diagram.png",
+      "license": "redrawn",
+      "sha256": "24f7471e5fd7afd7db772e746c61ad44d33854aef9aa66288e37191e753e6025"
+    },
+    {
+      "card_id": "AP-01",
+      "image": "images/diagrams/AP-01_diagram.png",
+      "license": "redrawn",
+      "sha256": "2083bb37cf6cdc78d9857733b510c523f460f83c518\u0034d4988\u00349be2e0ad440dee"
+    },
+    {
+      "card_id": "AP-02",
+      "image": "images/diagrams/AP-02_diagram.png",
+      "license": "redrawn",
+      "sha256": "b21122d557a938872f03ccf943ed76eb9f8b40528135718371c5b40f3535369e"
+    },
+    {
+      "card_id": "AP-03",
+      "image": "images/diagrams/AP-03_diagram.png",
+      "license": "redrawn",
+      "sha256": "172ccb4a91ee767159a7b516bf1804b8fe3d158b4e2e5c92a633bbc2517c2615"
+    },
+    {
+      "card_id": "AP-04",
+      "image": "images/diagrams/AP-04_diagram.png",
+      "license": "redrawn",
+      "sha256": "306448ed34667a09c5073039e52317bae590e00280788\u003419d00aaa3dfa0d44ef"
+    },
+    {
+      "card_id": "AP-05",
+      "image": "images/diagrams/AP-05_diagram.png",
+      "license": "redrawn",
+      "sha256": "493c0e7a1bae8b528f09a253ca65ec89cbf4b420bc42806e6f04016ad4766328"
+    },
+    {
+      "card_id": "AP-06",
+      "image": "images/diagrams/AP-06_diagram.png",
+      "license": "redrawn",
+      "sha256": "ab643fd51cfae967ba82a093287ee1b5e36fa4d881ba14e23120d5855ac86af2"
+    },
+    {
+      "card_id": "AP-07",
+      "image": "images/diagrams/AP-07_diagram.png",
+      "license": "redrawn",
+      "sha256": "9aec05c586542ce6eea7ebe4b28832d999c69e53022d988cc28c2a8e6f40ba98"
+    },
+    {
+      "card_id": "AP-08",
+      "image": "images/diagrams/AP-08_diagram.png",
+      "license": "redrawn",
+      "sha256": "426eac5e7569aa8d876f43424addb5f7bdb1a7213adfb71523de3106371ec92a"
+    }
+  ],
+  "notice": "仅收录项目原创插画及可公开的重绘图版，第三方摄影与肖像不在本包授权范围内。"
+}

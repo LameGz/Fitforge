@@ -1,0 +1,194 @@
+[
+  {
+    "id": "wish_black_mockneck",
+    "name": "墨黑 14 针正肩美利奴细针半高领",
+    "category": {
+      "group": "top"
+    },
+    "color": "#18181B",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_black_mockneck.png",
+    "sha256": "50c6dfd3330b1356c31fea8f3c502dd73c671d7ead82bf346f6d8d139e8\u0034736c"
+  },
+  {
+    "id": "wish_brown_belt",
+    "name": "深棕全粒面牛皮腰带",
+    "category": {
+      "group": "accessory"
+    },
+    "color": "#493327",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_brown_belt.png",
+    "sha256": "796bd18\u0034d1ec52ca9a213a0e9fd2ff6ed91caedba0cf58b8c1bed195da579fd5"
+  },
+  {
+    "id": "wish_brown_chelsea",
+    "name": "深巧克力棕翻毛皮切尔西靴",
+    "category": {
+      "group": "shoes"
+    },
+    "color": "#3E2A1F",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_brown_chelsea.png",
+    "sha256": "59c7e50496f3d6977535c9a43cd4bef91197fcb79e1c2d2f0ae0ee2286f16723"
+  },
+  {
+    "id": "wish_brown_derby",
+    "name": "深咖啡棕圆杏头厚沿条德比鞋",
+    "category": {
+      "group": "shoes"
+    },
+    "color": "#493327",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_brown_derby.png",
+    "sha256": "c64be23afd33139385b6a747fabc031a954ebae9655a8e5de78b72c8f9e51c0b"
+  },
+  {
+    "id": "wish_burgundy_mockneck",
+    "name": "暗酒红细针美利奴薄立领中层",
+    "category": {
+      "group": "top"
+    },
+    "color": "#641E2B",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_burgundy_mockneck.png",
+    "sha256": "1ff2944814137c0ced91491ce80b757976b8b4b09ac6b8dac3fb0d5c9b3e318\u0032"
+  },
+  {
+    "id": "wish_caramel_knit",
+    "name": "暖焦糖 14 针美利奴薄拉链针织中层",
+    "category": {
+      "group": "top"
+    },
+    "color": "#9C6338",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_caramel_knit.png",
+    "sha256": "a62943659764e4a3603013bf0f8d07610bb87f1ebfdbe7d2d45fcafc2382b706"
+  },
+  {
+    "id": "wish_charcoal_overcoat",
+    "name": "炭灰人字纹插肩羊毛长大衣",
+    "category": {
+      "group": "outerwear"
+    },
+    "color": "#3F4349",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_charcoal_overcoat.png",
+    "sha256": "335eeaf88c2c2a9a3e94910d72ab7e4ed24ac7ab0fbf08bb867dc26d2f1190cf"
+  },
+  {
+    "id": "wish_charcoal_trousers",
+    "name": "蓝调炭灰高腰单褶羊毛垂感西裤",
+    "category": {
+      "group": "bottom"
+    },
+    "color": "#454A50",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_charcoal_trousers.png",
+    "sha256": "777b7565ec2f3d9800d2719ac73be92fd5cda406889defc55ab4ca942f71c87d"
+  },
+  {
+    "id": "wish_cobalt_scarf",
+    "name": "钴蓝 / 克莱因蓝纯色羊毛围巾",
+    "category": {
+      "group": "accessory"
+    },
+    "color": "#1E4DB7",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_cobalt_scarf.png",
+    "sha256": "3df1acb46a665176aa4853a491c7ebef0d2bf1feee14ac8\u0034b074c97e6f737ebd"
+  },
+  {
+    "id": "wish_ecru_jeans",
+    "name": "本白 13.5oz 中高腰直筒牛仔",
+    "category": {
+      "group": "bottom"
+    },
+    "color": "#EFECE2",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_ecru_jeans.png",
+    "sha256": "a61452abab779cd13ebe3e13b0645cbea08d28f00454ad7fb6b614e0374aa771"
+  },
+  {
+    "id": "wish_iceblue_oxford",
+    "name": "冰川浅蓝重磅牛津纺衬衫",
+    "category": {
+      "group": "top"
+    },
+    "color": "#ABC4D7",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_iceblue_oxford.png",
+    "sha256": "63de1792f74ee9b5783de926708\u0034fa3bab9e04d7a9768b726c9933ac6fc8f8c7"
+  },
+  {
+    "id": "wish_navy_zip_knit",
+    "name": "深藏青 14 针薄美利奴拉链开衫",
+    "category": {
+      "group": "top"
+    },
+    "color": "#1D2940",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_navy_zip_knit.png",
+    "sha256": "6042068de692eddeed4cdaaeb5c5f2e217aa6dcceb7d232fa6ece6ff8286bf51"
+  },
+  {
+    "id": "wish_petrol_knit",
+    "name": "深石油蓝绿 14 针美利奴细针圆领",
+    "category": {
+      "group": "top"
+    },
+    "color": "#174B4B",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_petrol_knit.png",
+    "sha256": "faa7e681ca7a5ac7ef6f4d3c786b0925bbd032ce78bdce8\u0034b6c82707ddebeaa5"
+  },
+  {
+    "id": "wish_plaid_shirt",
+    "name": "复古蓝棕格纹薄棉过渡衬衫",
+    "category": {
+      "group": "top"
+    },
+    "color": "#33485E",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_plaid_shirt.png",
+    "sha256": "349e01b548ec11d6504112ec0be4485db47c69506ebfe49c2a1d10d1be8a33c7"
+  },
+  {
+    "id": "wish_striped_collar_polo",
+    "name": "冰蓝翻领 × 棕蓝条纹 V 领薄针织 Polo",
+    "category": {
+      "group": "top"
+    },
+    "color": "#9FC3DC",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_striped_collar_polo.png",
+    "sha256": "1598663af7e2c9f8b10e82faa3ed8875060241a2fc443fed9eca5576a73a4ddf"
+  },
+  {
+    "id": "wish_wool_blouson",
+    "name": "深炭灰重磅羊毛呢短款拉链外套",
+    "category": {
+      "group": "outerwear"
+    },
+    "color": "#32353B",
+    "is_real_photo": false,
+    "is_wishlist": false,
+    "image": "images/garments/wish_wool_blouson.png",
+    "sha256": "701b14930bf53035250bc436754a3f1dc5780523f67d40bfd2729fc8f09577ce"
+  }
+]

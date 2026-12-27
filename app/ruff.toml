@@ -1,0 +1,2 @@
+# Treat the direct imports used by python app/server.py as first-party from any cwd.
+src = ["."]

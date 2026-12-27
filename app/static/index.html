@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STYLE COMMANDER — Private Menswear Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- TOP ARCHITECTURAL HEADER -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">STYLE COMMANDER</span>
+        <span class="brand-edition" id="kb-badge">ATELIER · v1.2</span>
+      </div>
+    </div>
+
+    <nav class="primary-nav" role="tablist" aria-label="主导航">
+      <button class="nav-link active" data-tab="canvas">
+        <span>造型工作台</span>
+        <span class="nav-en">STUDIO</span>
+      </button>
+      <button class="nav-link" data-tab="wardrobe">
+        <span>私人衣橱</span>
+        <span class="nav-count" id="nav-count">0</span>
+      </button>
+      <button class="nav-link" data-tab="wishlist">
+        <span>添置推演</span>
+        <span class="nav-count accent" id="nav-wish-count">0</span>
+      </button>
+      <button class="nav-link" data-tab="profile">
+        <span>体态档案</span>
+        <span class="nav-en">PROFILE</span>
+      </button>
+      <button class="nav-link" data-tab="knowledge">
+        <span>规则库</span>
+        <span class="nav-en">CODEX</span>
+      </button>
+    </nav>
+
+    <div class="masthead-right">
+      <button class="weather-pill" id="btn-weather-popover" title="点击同步实时天气或切换体感温度">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="header-weather-text">南通 · 8°C</span>
+      </button>
+
+      <button class="btn-atelier primary sm" id="btn-open-upload">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>
+        <span>录入衣物</span>
+      </button>
+
+      <button class="icon-btn" id="btn-copy-agent" title="复制本机档案路径与交接提示给 Codex / Muse">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+
+      <button class="icon-btn" id="btn-open-settings" title="视觉模型与系统设置">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- WEATHER POPOVER -->
+  <div class="popover hidden" id="weather-popover">
+    <div class="popover-head">
+      <span class="eyebrow">WEATHER CALIBRATION</span>
+      <button class="text-btn" id="btn-close-weather">收起</button>
+    </div>
+    <div class="popover-row">
+      <input type="text" id="w-city" value="南通" placeholder="输入城市名" />
+      <button class="btn-atelier sm" id="btn-fetch-weather">同步实时</button>
+    </div>
+    <div class="popover-row split">
+      <label class="inline-num">
+        <span>体感温度</span>
+        <div class="num-wrap">
+          <input type="number" id="w-temp" value="8" step="1" />
+          <span>°C</span>
+        </div>
+      </label>
+      <label class="toggle-chip">
+        <input type="checkbox" id="w-rain" />
+        <span>降雨 / 大风</span>
+      </label>
+    </div>
+    <div class="popover-note" id="w-summary">偏凉模式 · 已自动联动 182/84kg 体态档案与穿衣总指挥</div>
+  </div>
+
+  <main class="shell">
+    <!-- ===================================================== -->
+    <!-- TAB 1 (DEFAULT): STUDIO — 3:4 EDITORIAL LOOKBOOK      -->
+    <!-- ===================================================== -->
+    <section class="tab-panel active" id="tab-canvas">
+      <div class="studio-grid">
+        <!-- LEFT RAIL: DIRECTOR BRIEF + GARMENT ARCHIVE PICKER -->
+        <aside class="studio-rail left">
+          <div class="panel-block director-brief">
+            <div class="block-head">
+              <div>
+                <div class="eyebrow">STYLING DIRECTOR</div>
+                <h2>四路定制推荐</h2>
+              </div>
+              <span class="anchor-chip hidden" id="anchor-badge" title="点击取消锁定"></span>
+            </div>
+
+            <div class="brief-controls">
+              <div class="control-pair">
+                <label class="field-mini">
+                  <span>气质路线</span>
+                  <select id="rec-style">
+                    <option value="sharp_dark">冷峻反差 · 斯文硬朗</option>
+                    <option value="retro_classic">复古质感 · 经典男装</option>
+                    <option value="subtle_elegant">成熟都市 · 轻通勤</option>
+                    <option value="clean_relaxed">清爽松弛 · 日常利落</option>
+                  </select>
+                </label>
+                <label class="field-mini">
+                  <span>穿着场景</span>
+                  <select id="rec-occasion">
+                    <option value="date">约会 / 晚餐</option>
+                    <option value="daily" selected>日常出街</option>
+                    <option value="office">成熟通勤</option>
+                    <option value="weekend">周末咖啡</option>
+                    <option value="travel">城市户外</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="switch-row">
+                <label class="switch-pill">
+                  <input type="checkbox" id="opt-include-wishlist" checked />
+                  <span>D 路含待购推演</span>
+                </label>
+                <label class="switch-pill">
+                  <input type="checkbox" id="opt-need-bag" />
+                  <span>需要背包</span>
+                </label>
+              </div>
+
+              <button class="btn-atelier primary full" id="btn-recommend">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.9 5.8L20 10.7l-5.2 3.7 2 5.9L12 16.7l-4.8 3.6 2-5.9L4 10.7l6.1-1.9L12 3z"/></svg>
+                <span>按体态 × 天气生成 4 套定制方案</span>
+              </button>
+            </div>
+
+            <div id="rec-tabs" class="route-list hidden"></div>
+          </div>
+
+          <div class="panel-block picker-block">
+            <div class="picker-source-tabs">
+              <button class="source-tab active" data-psource="wardrobe">我的衣橱 <span id="picker-own-cnt">0</span></button>
+              <button class="source-tab" data-psource="wishlist">待购虚拟试穿 <span id="picker-wish-cnt">0</span></button>
+            </div>
+
+            <div class="filter-strip compact" id="picker-filters">
+              <button class="f-tab active" data-pfilter="all">全部</button>
+              <button class="f-tab" data-pfilter="outerwear">外套</button>
+              <button class="f-tab" data-pfilter="knit">针织/卫衣</button>
+              <button class="f-tab" data-pfilter="shirt">衬衫</button>
+              <button class="f-tab" data-pfilter="top">打底</button>
+              <button class="f-tab" data-pfilter="bottom">下装</button>
+              <button class="f-tab" data-pfilter="shoes">鞋履</button>
+              <button class="f-tab" data-pfilter="accessory">配饰/包</button>
+            </div>
+
+            <div class="picker-grid" id="picker-grid"></div>
+          </div>
+        </aside>
+
+        <!-- CENTER STAGE: 3:4 MAGAZINE LOOKBOOK CANVAS -->
+        <div class="studio-stage">
+          <div class="stage-bar">
+            <input type="text" id="outfit-title" class="stage-title-input" placeholder="未命名造型 · 点击输入 Look 标题" />
+            <div class="stage-actions">
+              <button class="btn-atelier ghost sm" id="btn-auto-layout" title="自动按层次排版">智能排版</button>
+              <button class="btn-atelier ghost sm" id="btn-export-png" title="导出高清 3:4 杂志排版图">导出画报</button>
+              <button class="btn-atelier primary sm" id="btn-save-outfit">保存造型</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <div class="outfit-canvas" id="outfit-canvas">
+              <div class="canvas-chrome top-left">LOOKBOOK · 3:4</div>
+              <div class="canvas-chrome top-right" id="canvas-meta-tag">182CM / 84KG</div>
+              <div class="canvas-empty" id="canvas-empty">
+                <div class="empty-serif">Curate Your Silhouette</div>
+                <p>从左侧点选你的真实单品或待购单品加入画布<br/>支持自由拖拽摆位、滚轮缩放、旋转与图层叠放</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOATING PRECISION TOOLBAR -->
+          <div class="floating-dock">
+            <button class="dock-btn" id="t-shrink" title="缩小">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/></svg>
+            </button>
+            <button class="dock-btn" id="t-enlarge" title="放大">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="dock-btn" id="t-rot-l" title="逆时针微调">↺</button>
+            <button class="dock-btn" id="t-rot-r" title="顺时针微调">↻</button>
+            <span class="dock-sep"></span>
+            <button class="dock-btn text" id="t-back">置底</button>
+            <button class="dock-btn text" id="t-front">置顶</button>
+            <button class="dock-btn text" id="t-anchor-selected" title="将当前选中单品设为推荐锁定主角">锁为主角</button>
+            <span class="dock-sep"></span>
+            <button class="dock-btn text danger" id="t-remove">移除</button>
+            <button class="dock-btn text" id="t-clear">清空</button>
+          </div>
+
+          <!-- COLOR PROPORTION STRIP -->
+          <div class="panel-block palette-strip-card">
+            <div class="strip-head">
+              <span class="eyebrow">WORN COLOR BALANCE · 实穿面积比例</span>
+              <span class="strip-sub" id="color-count-label">—</span>
+            </div>
+            <div class="color-bar" id="color-bar"></div>
+            <div class="color-legend" id="color-legend"></div>
+          </div>
+
+          <!-- VISUAL LOOKBOOK ARCHIVE STRIP -->
+          <div class="panel-block lookbook-shelf">
+            <div class="strip-head">
+              <div>
+                <span class="eyebrow">CURATED ARCHIVE</span>
+                <h3>已保存造型画册</h3>
+              </div>
+              <span class="strip-sub" id="saved-count">0 套</span>
+            </div>
+            <div class="lookbook-strip" id="saved-list"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT RAIL: 3-AXIS LIVE CRITIQUE & STYLING NOTES -->
+        <aside class="studio-rail right">
+          <div class="panel-block critique-panel">
+            <div class="critique-hero">
+              <div>
+                <div class="eyebrow">DIRECTOR CRITIQUE · LIVE</div>
+                <h2>造型实时诊断</h2>
+              </div>
+              <div class="score-emblem">
+                <span class="score-num" id="diag-score">--</span>
+                <span class="score-cap">SCORE</span>
+              </div>
+            </div>
+
+            <!-- 3-AXIS TELEMETRY BARS -->
+            <div class="axis-grid" id="axis-grid">
+              <div class="axis-row">
+                <div class="axis-meta"><span>可穿性 · Wearability</span><strong id="ax-wear">--</strong></div>
+                <div class="axis-track"><div class="axis-fill" id="bar-wear" style="width:0%"></div></div>
+              </div>
+              <div class="axis-row">
+                <div class="axis-meta"><span>完成度 · Cohesion</span><strong id="ax-coh">--</strong></div>
+                <div class="axis-track"><div class="axis-fill" id="bar-coh" style="width:0%"></div></div>
+              </div>
+              <div class="axis-row">
+                <div class="axis-meta"><span>体格与辨识度 · Physique Edge</span><strong id="ax-phys">--</strong></div>
+                <div class="axis-track"><div class="axis-fill accent" id="bar-phys" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <p class="critique-summary" id="diag-summary">加入单品或点击左侧「生成 4 套定制方案」，系统将基于你的 182/84 倒三角体格与高对比五官实时诊断。</p>
+
+            <!-- WISHLIST PRE-PURCHASE DELTA CALLOUT -->
+            <div class="delta-card hidden" id="wishlist-delta-card"></div>
+
+            <!-- ACTIONABLE WEAR NOTES -->
+            <div class="wear-notes hidden" id="wear-notes-box">
+              <div class="eyebrow">HOW TO WEAR · 穿法细节</div>
+              <ul id="wear-notes-list"></ul>
+            </div>
+
+            <!-- FINDINGS LIST -->
+            <div class="findings-stream" id="findings-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: PRIVATE ARCHIVE — SSENSE GALLERY               -->
+    <!-- ===================================================== -->
+    <section class="tab-panel" id="tab-wardrobe">
+      <div class="page-editorial-head">
+        <div>
+          <div class="eyebrow">PRIVATE ARCHIVE · LOCAL ONLY</div>
+          <h1 class="editorial-h1">私人衣橱档案</h1>
+          <p class="editorial-lead">所有衣物均以干净画廊石材展陈，悬停即可一键送入 3:4 画布试穿，点击卡片微调版型与语义色。</p>
+        </div>
+        <div class="head-actions">
+          <div class="search-underline">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="wardrobe-search" placeholder="搜索单品、颜色或面料..." />
+          </div>
+          <button class="btn-atelier primary" id="btn-wardrobe-upload">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg>
+            <span>拍照 / 批量录入</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-strip large" id="wardrobe-filters">
+        <button class="f-tab active" data-filter="all">全部单品</button>
+        <button class="f-tab" data-filter="outerwear">外套（夹克/羊毛/羽绒/硬壳）</button>
+        <button class="f-tab" data-filter="knit">针织 / 开衫 / 卫衣</button>
+        <button class="f-tab" data-filter="shirt">独立衬衫层</button>
+        <button class="f-tab" data-filter="top">贴身打底</button>
+        <button class="f-tab" data-filter="bottom">裤装</button>
+        <button class="f-tab" data-filter="shoes">鞋履</button>
+        <button class="f-tab" data-filter="accessory">配饰与包袋</button>
+      </div>
+
+      <div class="archive-grid" id="wardrobe-grid"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: BESPOKE WISHLIST & PRE-PURCHASE SIMULATOR      -->
+    <!-- ===================================================== -->
+    <section class="tab-panel" id="tab-wishlist">
+      <div class="page-editorial-head">
+        <div>
+          <div class="eyebrow">BESPOKE ACQUISITION PLAN · CODEX × OPUS AUDIT</div>
+          <h1 class="editorial-h1">定制添置与虚拟试穿</h1>
+          <p class="editorial-lead">针对你 182/84kg、56cm 宽肩与 63cm 大腿的结构性缺口精选。点击「整套虚拟试穿」，直接把待购单品与现有衣橱放上 3:4 画布看效果，再决定是否下单。</p>
+        </div>
+        <div class="filter-strip" id="wishlist-batch-filters">
+          <button class="f-tab active" data-wbatch="all">全部精选</button>
+          <button class="f-tab" data-wbatch="1">第一批 · 叠穿过渡与破局</button>
+          <button class="f-tab" data-wbatch="2">第二批 · 羊毛外套与西裤</button>
+          <button class="f-tab" data-wbatch="shirt">独立衬衫层</button>
+          <button class="f-tab" data-wbatch="knit">薄过渡针织</button>
+          <button class="f-tab" data-wbatch="outerwear">羊毛外套</button>
+          <button class="f-tab" data-wbatch="accessory">吸睛围巾/皮带</button>
+        </div>
+      </div>
+
+      <div class="wishlist-grid" id="wishlist-grid"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: PERSONAL BIOMETRIC DOSSIER                     -->
+    <!-- ===================================================== -->
+    <section class="tab-panel" id="tab-profile">
+      <div class="dossier-hero">
+        <div class="dossier-photos">
+          <div class="portrait-card" id="slot-face-wrap">
+            <div class="portrait-img" id="slot-face-preview"><span>上传正脸参考照</span></div>
+            <input type="file" id="up-photo-face" accept="image/*" hidden />
+            <button class="portrait-btn" id="btn-up-face">更新正脸照</button>
+          </div>
+          <div class="portrait-card" id="slot-full-wrap">
+            <div class="portrait-img" id="slot-full-preview"><span>上传体态参考照</span></div>
+            <input type="file" id="up-photo-full" accept="image/*" hidden />
+            <button class="portrait-btn" id="btn-up-full">更新体态照</button>
+          </div>
+        </div>
+
+        <div class="dossier-summary">
+          <div class="eyebrow">CLIENT BIOMETRIC DOSSIER · LOCAL PRIVATE</div>
+          <h1 class="editorial-h1" id="dossier-headline">182 CM · 84 KG 倒三角体格</h1>
+          <p class="editorial-lead" id="dossier-archetype">斯文清冷高对比五官 × 力量型宽肩倒三角。数据仅保存于本机 <code>personal/</code>（已隔离版本控制），与 Codex / Muse 共享。</p>
+          <div class="telemetry-tiles" id="p-metrics"></div>
+          <div class="directives-grid" id="p-directives"></div>
+        </div>
+      </div>
+
+      <div class="panel-block dossier-form-card">
+        <div class="block-head">
+          <div>
+            <div class="eyebrow">CALIBRATION PARAMETERS</div>
+            <h2>编辑实测围度与个人审美偏好</h2>
+          </div>
+          <button class="btn-atelier primary" id="btn-save-profile">保存并重算定制规则</button>
+        </div>
+
+        <div class="form-section-title">01 · 精确围度与骨骼形态（ISO 8559-1）</div>
+        <div class="atelier-form-grid cols-4">
+          <label>常驻城市<input type="text" id="p-city" placeholder="南通" /></label>
+          <label>身高 (cm)<input type="number" id="p-height" /></label>
+          <label>体重 (kg)<input type="number" id="p-weight" /></label>
+          <label>肩宽 (cm)<input type="number" id="p-shoulder" /></label>
+          <label>胸围 (cm)<input type="number" id="p-chest" /></label>
+          <label>腰围 (cm)<input type="number" id="p-waist" /></label>
+          <label>臀围 (cm)<input type="number" id="p-hip" /></label>
+          <label>大腿围 (cm)<input type="number" id="p-thigh-cm" /></label>
+          <label>外腿长 (cm)<input type="number" id="p-outseam" /></label>
+          <label>裤内长 (cm)<input type="number" id="p-inseam" /></label>
+          <label>肩部形态
+            <select id="p-shoulder-type">
+              <option value="balanced">标准平肩</option>
+              <option value="narrow_sloped">偏窄 / 溜肩</option>
+              <option value="broad">宽肩 / 倒三角</option>
+            </select>
+          </label>
+          <label>臀腿量感
+            <select id="p-thigh">
+              <option value="average">匀称</option>
+              <option value="slim">偏细长</option>
+              <option value="muscular">强壮大腿 / 臀围饱满</option>
+            </select>
+          </label>
+          <label>上下身比例
+            <select id="p-leg-ratio">
+              <option value="balanced">匀称</option>
+              <option value="short_legs">偏五五分</option>
+              <option value="long_legs">偏长腿</option>
+            </select>
+          </label>
+          <label>腰腹体感
+            <select id="p-belly">
+              <option value="flat">平坦</option>
+              <option value="slight">微有小腹</option>
+            </select>
+          </label>
+          <label class="span-2">体态定制备注<input type="text" id="p-body-notes" /></label>
+        </div>
+
+        <div class="form-section-title">02 · 肤发对比度与面部气质</div>
+        <div class="atelier-form-grid cols-3">
+          <label>肤色明度
+            <select id="p-skin-tone">
+              <option value="fair">白皙</option>
+              <option value="medium">自然黄一/二白</option>
+              <option value="tan">偏小麦 / 深肤色</option>
+            </select>
+          </label>
+          <label>肤色冷暖
+            <select id="p-undertone">
+              <option value="neutral">中性</option>
+              <option value="cool">偏冷</option>
+              <option value="warm">偏暖</option>
+            </select>
+          </label>
+          <label>肤发 / 五官对比度
+            <select id="p-contrast">
+              <option value="high">高对比度（黑发白皮/深邃五官）</option>
+              <option value="medium">中对比度</option>
+              <option value="low">低对比度</option>
+            </select>
+          </label>
+          <label>面部线条曲直
+            <select id="p-face-lines">
+              <option value="sharp">偏直硬朗 / 棱角清晰</option>
+              <option value="balanced">曲直适中</option>
+              <option value="soft">偏圆柔和</option>
+            </select>
+          </label>
+          <label>五官量感
+            <select id="p-face-weight">
+              <option value="light">偏清淡干净</option>
+              <option value="medium">适中</option>
+              <option value="strong">偏浓颜立体</option>
+            </select>
+          </label>
+          <label>发型与配饰状态<input type="text" id="p-glasses-hair" /></label>
+        </div>
+
+        <div class="form-section-title">03 · 风格三词法 & 成衣黄金尺寸基准</div>
+        <div class="atelier-form-grid cols-3">
+          <label>主力风格路线
+            <select id="p-direction">
+              <option value="sharp_dark">冷峻反差 · 斯文硬朗</option>
+              <option value="retro_classic">复古质感 · 经典男装</option>
+              <option value="subtle_elegant">成熟都市 · 轻通勤</option>
+              <option value="clean_relaxed">清爽松弛 · 少年感</option>
+            </select>
+          </label>
+          <label>现实风格 (Practical)<input type="text" id="p-w1" /></label>
+          <label>向往质感 (Aspirational)<input type="text" id="p-w2" /></label>
+          <label>穿着情绪 (Emotional)<input type="text" id="p-w3" /></label>
+          <label>近脸友好色（逗号分隔）<input type="text" id="p-near-ok" /></label>
+          <label>近脸避雷色（逗号分隔）<input type="text" id="p-near-no" /></label>
+          <label class="span-3">明确禁忌项（逗号分隔）<input type="text" id="p-dislikes" /></label>
+          <label>最满意上衣参考<input type="text" id="p-ref-top" /></label>
+          <label>最满意裤装参考<input type="text" id="p-ref-bottom" /></label>
+          <label>最满意外套参考<input type="text" id="p-ref-outer" /></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: FASHION-DIRECTOR KNOWLEDGE CODEX               -->
+    <!-- ===================================================== -->
+    <section class="tab-panel" id="tab-knowledge">
+      <div class="page-editorial-head">
+        <div>
+          <div class="eyebrow">KNOWLEDGE ENGINE · HOT-RELOADED FROM ACTIVE.JSON</div>
+          <h1 class="editorial-h1">穿衣总指挥规则典 <span class="ver-pill" id="kb-ver-big">v1.2.0</span></h1>
+          <p class="editorial-lead">提炼自真实教学视频的底层穿搭逻辑，每次喂新视频热更新后实时生效，支持一键回滚旧版本。</p>
+        </div>
+      </div>
+
+      <div class="filter-strip large" id="kb-filters">
+        <button class="f-tab active" data-kb="all">全部规则</button>
+        <button class="f-tab" data-kb="consensus">仅多博主共识</button>
+        <button class="f-tab" data-kb="layering">叠穿层次</button>
+        <button class="f-tab" data-kb="tonal-color">色彩过渡</button>
+        <button class="f-tab" data-kb="volume-fabric">量感面料</button>
+        <button class="f-tab" data-kb="style-coherence">风格一致</button>
+      </div>
+
+      <div class="rules-grid" id="rules-grid"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: BATCH GARMENT UPLOADER (ON-DEMAND)             -->
+  <!-- ===================================================== -->
+  <div class="modal-backdrop hidden" id="upload-modal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">ARCHIVE INGESTION</div>
+          <h3>录入新衣物到私人衣橱</h3>
+        </div>
+        <button class="icon-btn" id="u-close">✕</button>
+      </div>
+      <div class="upload-defaults-grid">
+        <label>品类
+          <select id="up-group">
+            <option value="outerwear">外套（夹克/大衣/羽绒）</option>
+            <option value="top" selected>上衣（T恤/针织/衬衫）</option>
+            <option value="bottom">下装（牛仔/西裤/工装）</option>
+            <option value="shoes">鞋履（皮鞋/靴子/球鞋）</option>
+            <option value="bag">包袋</option>
+            <option value="accessory">配饰（腰带/眼镜/手表）</option>
+          </select>
+        </label>
+        <label>叠穿层位
+          <select id="up-layer">
+            <option value="outerwear">外层（外套）</option>
+            <option value="mid_layer">中层（衬衫/毛衣/开衫）</option>
+            <option value="top" selected>内层 / 单穿上衣</option>
+            <option value="bottom">下装</option>
+            <option value="shoes">鞋履</option>
+            <option value="bag">包袋</option>
+            <option value="accessory">配饰</option>
+          </select>
+        </label>
+        <label>版型松量
+          <select id="up-fit">
+            <option value="slim">修身</option>
+            <option value="regular" selected>合身</option>
+            <option value="relaxed">微宽松</option>
+            <option value="oversized">宽大廓形</option>
+          </select>
+        </label>
+        <label>抠图处理
+          <select id="up-cutout">
+            <option value="auto" selected>智能默认</option>
+            <option value="border">快速纯色抠图</option>
+            <option value="original">保留原图</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept="image/*" multiple hidden />
+        <div class="dropzone-mark">+</div>
+        <div class="dropzone-title">拖拽多张衣服照片到这里，或点击选择文件</div>
+        <div class="dropzone-sub">自动去背居中 + CIELAB 提色，全部仅存本机 <code>data/</code></div>
+        <button type="button" class="btn-atelier primary sm" id="btn-pick-files">浏览本地相册</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: GARMENT INSPECTOR                              -->
+  <!-- ===================================================== -->
+  <div class="modal-backdrop hidden" id="item-modal">
+    <div class="modal-sheet wide">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">GARMENT SPECIFICATION</div>
+          <h3>编辑单品建模属性</h3>
+        </div>
+        <button class="icon-btn" id="m-close">✕</button>
+      </div>
+      <div class="inspector-layout">
+        <div class="inspector-visual">
+          <div class="plinth-preview"><img id="m-img" alt="衣物预览" /></div>
+          <div class="visual-actions">
+            <button class="btn-atelier ghost sm" id="m-recut-border">纯色抠图</button>
+            <button class="btn-atelier ghost sm" id="m-recut-orig">用原图</button>
+            <button class="btn-atelier ghost sm" id="m-vlm">VLM 识图</button>
+          </div>
+          <div class="palette-list" id="m-palette"></div>
+        </div>
+
+        <div class="inspector-fields">
+          <label>名称<input type="text" id="m-name" /></label>
+          <div class="two-col">
+            <label>品类
+              <select id="m-group">
+                <option value="outerwear">外套</option>
+                <option value="top">上衣</option>
+                <option value="bottom">下装</option>
+                <option value="one_piece">连体/套装</option>
+                <option value="shoes">鞋履</option>
+                <option value="bag">包袋</option>
+                <option value="accessory">配饰</option>
+              </select>
+            </label>
+            <label>默认叠穿层位
+              <select id="m-layer">
+                <option value="outerwear">外层（外套）</option>
+                <option value="mid_layer">中层（衬衫/毛衣/开衫）</option>
+                <option value="top">内层 / 打底</option>
+                <option value="bottom">下装</option>
+                <option value="shoes">鞋履</option>
+                <option value="bag">包袋</option>
+                <option value="accessory">配饰</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>版型松量
+              <select id="m-fit">
+                <option value="skinny">紧身</option>
+                <option value="slim">修身</option>
+                <option value="regular">合身</option>
+                <option value="relaxed">微宽松</option>
+                <option value="oversized">宽大廓形</option>
+              </select>
+            </label>
+            <label>下摆 / 收口
+              <select id="m-hem">
+                <option value="straight">平直下摆</option>
+                <option value="ribbed">罗纹收腰</option>
+                <option value="drawstring">抽绳收口</option>
+                <option value="cinched">腰带/收腰</option>
+                <option value="curved">弧形衬衫摆</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>裤腿廓形
+              <select id="m-leg">
+                <option value="">不适用</option>
+                <option value="skinny">紧身小脚</option>
+                <option value="tapered">锥形收口</option>
+                <option value="straight">直筒</option>
+                <option value="wide_leg">阔腿</option>
+                <option value="barrel">弯刀</option>
+                <option value="bootcut">微喇</option>
+              </select>
+            </label>
+            <label>库存状态
+              <select id="m-status">
+                <option value="available">可穿</option>
+                <option value="laundry">洗涤中</option>
+                <option value="stored">换季收纳</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>面料挺括度 (<span id="m-struct-val">0.5</span>)
+              <input type="range" id="m-struct" min="0" max="1" step="0.05" value="0.5" />
+            </label>
+            <label>正式度 (<span id="m-form-val">0.4</span>)
+              <input type="range" id="m-form" min="0" max="1" step="0.05" value="0.4" />
+            </label>
+          </div>
+          <div class="two-col">
+            <label>肌理质感
+              <select id="m-texture">
+                <option value="smooth">顺滑</option>
+                <option value="fine">细腻哑光</option>
+                <option value="coarse">粗纺 / 帆布 / 牛仔</option>
+                <option value="ribbed">罗纹 / 绞花针织</option>
+                <option value="fuzzy">毛领 / 翻毛皮 / 绒面</option>
+              </select>
+            </label>
+            <label>风格倾向
+              <select id="m-style">
+                <option value="sharp_dark">冷峻暗黑 / 硬朗</option>
+                <option value="retro_classic">复古经典</option>
+                <option value="subtle_elegant">微优雅通勤</option>
+                <option value="workwear">美式工装</option>
+                <option value="clean_relaxed">清爽松弛</option>
+              </select>
+            </label>
+          </div>
+          <label>版型与实穿备注<input type="text" id="m-notes" placeholder="如：实测平铺大腿36cm / 需敞开穿" /></label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-atelier danger sm" id="m-delete">删除单品</button>
+        <div class="spacer"></div>
+        <button class="btn-atelier ghost sm" id="m-to-canvas">放入画布试穿</button>
+        <button class="btn-atelier primary sm" id="m-save">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- MODAL: SETTINGS                                       -->
+  <!-- ===================================================== -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal-sheet narrow">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">LOCAL CONFIGURATION</div>
+          <h3>视觉模型设置（可选）</h3>
+        </div>
+        <button class="icon-btn" id="s-close">✕</button>
+      </div>
+      <div class="settings-fields">
+        <p class="field-hint">不配置 API Key 也可全功能离线使用。配置任意 OpenAI 兼容多模态模型后，可在单品详情页一键自动识图打标。</p>
+        <label>API Base URL<input type="text" id="s-base" placeholder="https://api.openai.com/v1" /></label>
+        <label>视觉模型名<input type="text" id="s-model" placeholder="gpt-4o-mini / qwen3-vl / gemma3" /></label>
+        <label>API Key（仅存于本机）<input type="password" id="s-key" placeholder="留空则保持原有配置" /></label>
+        <div class="field-hint" id="s-rembg-status"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn-atelier primary sm" id="s-save">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
