@@ -86,7 +86,14 @@ async def enforce(request, call_next):
             )
     response = await call_next(request)
     if path.startswith(
-        ("/api/", "/personal-media/", "/media/", "/critic-media/", "/anatomy-media/")
+        (
+            "/api/",
+            "/personal-media/",
+            "/personal-3d/",
+            "/media/",
+            "/critic-media/",
+            "/anatomy-media/",
+        )
     ):
         response.headers["Cache-Control"] = "private, no-store"
     return response

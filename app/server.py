@@ -1090,6 +1090,23 @@ def personal_media(filename: str):
     return _media(PERSONAL_PHOTOS_DIR, filename, r"[\w-]+\.(?:jpe?g|png|webp)")
 
 
+PERSONAL_3D_DIR = PERSONAL_DIR / "face_3d"
+_SAFE_3D_EXTS = {".html", ".glb", ".obj", ".mtl", ".ply", ".png", ".jpg", ".json", ".py"}
+
+
+@app.get("/personal-3d/{filepath:path}")
+def personal_3d(filepath: str):
+    target = (PERSONAL_3D_DIR / filepath).resolve()
+    root = PERSONAL_3D_DIR.resolve()
+    if (
+        not target.is_file()
+        or not target.is_relative_to(root)
+        or target.suffix.lower() not in _SAFE_3D_EXTS
+    ):
+        raise HTTPException(404)
+    return FileResponse(target)
+
+
 @app.get("/critic-media/{filename}")
 def critic_media(filename: str):
     return _media(CRITIC_RENDERS_DIR, filename, r"crit_[a-f0-9]+(?:_after)?\.jpg")

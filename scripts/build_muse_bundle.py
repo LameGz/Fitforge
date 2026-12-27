@@ -281,6 +281,22 @@ def dossier(folder, include):
                     "preferred_near_face_colors avoid_near_face_colors dislikes")
     out["three_words"] = pick(raw["three_words"], "practical aspirational emotional")
     out["reference_garments"] = pick(raw["reference_garments"], "favorite_top favorite_bottom favorite_outerwear")
+    if isinstance(raw.get("facial_model"), dict):
+        out["facial_model"] = raw["facial_model"]
+    if isinstance(raw.get("hairstyle_blueprint"), dict):
+        out["hairstyle_blueprint"] = raw["hairstyle_blueprint"]
+    brow_path = ROOT / "personal/photos/brow_metrics.json"
+    if brow_path.is_file():
+        bm = read(brow_path)
+        out["brow_geometry"] = {
+            "assumed_ipd_mm": bm.get("ipd_mm_assumed"),
+            "inter_brow_gap_mm": bm.get("inter_brow_gap_mm"),
+            "eye_width_mm": bm.get("eye_width_mm"),
+            "peak_height_asymmetry_mm": bm.get("peak_height_asymmetry_mm"),
+            "viewer_left_tail_vs_head_mm": bm.get("viewer_left_brow", {}).get("tail_vs_head_mm"),
+            "viewer_right_tail_vs_head_mm": bm.get("viewer_right_brow", {}).get("tail_vs_head_mm"),
+            "brow_to_eye_mm": bm.get("viewer_left_brow", {}).get("brow_to_eye_mm"),
+        }
     if include:
         out["photos"] = {key: save_image(folder, f"images/portraits/{key}.jpg",
                                          inside(ROOT / "personal/photos", key + ".jpg").read_bytes(), 1440)
