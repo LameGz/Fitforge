@@ -63,9 +63,26 @@ class TestMuseBundle(unittest.TestCase):
             self.assertEqual(master["media_policy"], {"images_only": True, "allow_video": False})
             self.assertEqual(set(master["files"].values()) | {"muse_master_bundle.json"},
                              {p for p in files if not p.startswith("images/")})
-            for key, part in (("capabilities", "capabilities_manifest"), ("atlas", "visual_aesthetic_atlas")):
+            for key, part in (("capabilities", "capabilities_manifest"), ("aesthetic_skill", "aesthetic_skill_v2"), ("atlas", "visual_aesthetic_atlas")):
                 self.assertEqual(master[key], read(folder / f"{part}.json"))
             self.assertEqual(master["rules"], read(folder / "rules.json")["rules"])
+
+    def test_aesthetic_skill_v2_included(self):
+        for folder in (DEMO, PRIVATE):
+            master = read(folder / "muse_master_bundle.json")
+            sk = master["aesthetic_skill"]
+            self.assertEqual(sk["name"], "fashion-director")
+            self.assertEqual(sk["version"], "2.0.0")
+            self.assertIn("穿衣总指挥 · v2.0.0", sk["entry_skill_md"])
+            self.assertEqual(len(sk["grammar_docs"]), 5)
+            self.assertEqual(set(sk["critic_prompts"]), {"perceive", "critique", "selfcheck"})
+            self.assertEqual(set(sk["archetype_guides"]), {"broad-athletic", "slim-clean", "retro-stocky"})
+            self.assertIn("fatal_codes", sk["grammar_spec"]["visual_critic"])
+            self.assertIn("banned_words", sk["grammar_spec"]["visual_critic"])
+        compact_doc = read(PRIVATE / "muse_inline_compact.json")
+        self.assertEqual(compact_doc["aesthetic_skill"]["version"], "2.0.0")
+        self.assertEqual(len(compact_doc["aesthetic_skill"]["grammar_docs"]), 5)
+        self.assertGreaterEqual(len(compact_doc["saved_outfits"]), 1)
 
     def test_no_forbidden_text(self):
         for folder in (DEMO, PRIVATE):

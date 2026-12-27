@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "exports/muse-pack"
 VERSION = "2.0.0"
 ANATOMY = ROOT / "knowledge/anatomy" / f"v{VERSION}"
+SKILL_DIR = ROOT / ".agents/skills/fashion-director"
 POLICY = {"images_only": True, "allow_video": False}
 PROFILES = [
     {"archetype_id": "broad_athletic", "fictional": True, "build": "宽肩运动型，肩背饱满", "contrast": "high", "focus": "正肩夹克敞开，浅领口配直筒裤"},
@@ -167,6 +168,37 @@ def demo(folder):
                       "is_real_photo": False, "is_wishlist": False,
                       **save_image(folder, f"images/garments/{key}.png", blob)})
     return items
+
+
+def aesthetic_skill(public):
+    def load_md(rel):
+        text = inside(SKILL_DIR, rel).read_text("utf-8-sig").strip()
+        if public:
+            text = text.replace("182 cm / 84 kg", "183 cm / 82 kg")
+        return text
+
+    return {
+        "name": "fashion-director",
+        "version": VERSION,
+        "entry_skill_md": load_md("SKILL.md"),
+        "grammar_docs": {p.stem: load_md(f"grammar/{p.name}") for p in sorted((SKILL_DIR / "grammar").glob("*.md"))},
+        "critic_prompts": {p.stem: load_md(f"critic/prompts/{p.name}") for p in sorted((SKILL_DIR / "critic/prompts").glob("*.md"))},
+        "archetype_guides": {p.stem: load_md(f"archetypes/{p.name}") for p in sorted((SKILL_DIR / "archetypes").glob("*.md"))},
+        "grammar_spec": read(inside(ANATOMY, "grammar.json")),
+    }
+
+
+def saved_outfits():
+    path = ROOT / "data/outfits.json"
+    if not path.is_file():
+        return []
+    out = []
+    for o in read(path):
+        out.append({
+            **pick(o, "id title occasion rule_version feedback created_at weather"),
+            "item_ids": [p["item_id"] for p in o.get("items", []) if isinstance(p, dict) and p.get("item_id")],
+        })
+    return out
 
 
 def rules():
@@ -423,12 +455,14 @@ def compact(folder, master):
     return {
         "version": VERSION, "scope": "private", "media_policy": POLICY,
         "personal_dossier": {k: v for k, v in master["personal_dossier"].items() if k != "photos"},
+        "aesthetic_skill": master["aesthetic_skill"],
         "rules": [pick(r, "id title core_principle") for r in master["rules"]],
         "wardrobe": [pick(i, "id name category construction appearance inventory is_real_photo") for i in wardrobe],
         "wishlist": [pick(i, "id name category is_real_photo") for i in master["wishlist"]],
+        "saved_outfits": master.get("saved_outfits", []),
         "atlas": [{**pick(p, "id case_id role case_context"), **embedded(folder, p, 640)} for p in photos],
         "wardrobe_thumbnails": [embedded(folder, i, 256) for i in core],
-        "usage": "私用。每张内嵌图的哈希对应缩略图。案例介绍覆盖整段，未看到图时只按文字推断。待购不计入现役。"
+        "usage": "私用。完整内嵌 2.0 审美 Skill（五步协议/五套视觉语法/毒舌提示词/量化阈值）、个人体态与全部 24 件衣橱清单。每张内嵌图哈希对应缩略图，细看领口裤脚可补发原图。"
     }
 
 
@@ -460,9 +494,9 @@ Base64 会占用大量上下文，有些宿主只会读到字符串。请优先�
 {extra}
 ## 可直接粘贴的启动提示
 
-> 你是我的 Fitforge 穿搭顾问。请先报告能读到的档案、衣物和可见图片数量。{request}
-> 我今天在 15°C 晴天通勤。请给一套完整搭配，列出单品 id、层次顺序、领口露量、腰线和裤脚位置。
-> 引用一条规则和一个可用的案例或图版，说明哪里可以迁移。只改一件会怎样？说明预期得失。
+> 你是我的 Fitforge 视觉审美顾问。请先完整遵循包内 `aesthetic_skill`（2.0 五步视觉协议、5 套视觉语法、毒舌验收提示词与禁词表）和 `rules`（31 条规则），并报告能读到的档案、衣物、图版与可见图片数量。{request}
+> 我今天在 15°C 晴天通勤。请先检索 Top-2 图版/案例，再给一套完整搭配：列出单品 id、层次顺序、领口露量、腰线和裤脚位置、60/30/10 配色逻辑与材质反差。
+> 用 C1–C5 框架指出当前最容易翻车的一处，并给出“只改一件”的 Before → After 方案与镜前复核条件。
 > 区分图中可见、案例上下文和推测。没有图就列出所需附件，不能把插画当实拍，也不要虚构尺码、分数或工具调用。
 """
 
@@ -499,11 +533,25 @@ def assemble(folder, public, include):
     folder.mkdir()
     caps = capabilities()
     rulebook = rules()
+    skill_doc = aesthetic_skill(public)
     atlas = {kind: cards(folder, kind) for kind in ("cards", "anti_patterns")}
-    parts = {"capabilities_manifest": caps, "rules": rulebook, "visual_aesthetic_atlas": atlas}
+    parts = {
+        "capabilities_manifest": caps,
+        "aesthetic_skill_v2": skill_doc,
+        "rules": rulebook,
+        "visual_aesthetic_atlas": atlas,
+    }
     scope = "public" if public else "private"
-    master = {"version": VERSION, "scope": scope, "media_policy": POLICY, "capabilities": caps,
-              "rules": rulebook["rules"], "rules_version": rulebook["version"], "atlas": atlas}
+    master = {
+        "version": VERSION,
+        "scope": scope,
+        "media_policy": POLICY,
+        "capabilities": caps,
+        "aesthetic_skill": skill_doc,
+        "rules": rulebook["rules"],
+        "rules_version": rulebook["version"],
+        "atlas": atlas,
+    }
     stats = {}
     if public:
         master["profiles"] = PROFILES
@@ -518,6 +566,7 @@ def assemble(folder, public, include):
         atlas["note"] = "role 表示案例用途。case_context 为整段观察，不保证每个步骤都在单帧中可见。"
         for kind in ("wardrobe", "wishlist"):
             master[kind] = parts[kind + "_catalog"] = catalog(folder, kind)
+        master["saved_outfits"] = parts["saved_outfits"] = saved_outfits()
         master["personal_dossier"] = parts["personal_dossier"] = dossier(folder, include)
         parts["muse_inline_compact"] = compact(folder, master)
     master["files"] = {key: key + ".json" for key in [*parts, "validation_report"]}
